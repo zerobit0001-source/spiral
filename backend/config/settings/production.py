@@ -30,3 +30,6 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "same-origin"
 X_FRAME_OPTIONS = "DENY"
 SECURE_REDIRECT_EXEMPT = [r"^api/v1/health/$"]
+
+
+SMS_BACKEND = env("SMS_BACKEND", default="smsir")  # noqa: F405
