@@ -190,3 +190,10 @@ OTP_MAX_VERIFY_ATTEMPTS = env.int("OTP_MAX_VERIFY_ATTEMPTS", default=5)
 
 SMS_BACKEND = env("SMS_BACKEND", default="console")
 SMSIR_OTP_PARAMETER_NAME = env("SMSIR_OTP_PARAMETER_NAME", default="CODE")
+
+
+
+# ----------------------------------------------------------------- Pricing
+# Prices of non-1000g weights are rounded half-up to a multiple of this unit (toman).
+# Use 1 to disable rounding.
+PRICE_ROUNDING_UNIT = env.int("PRICE_ROUNDING_UNIT", default=1000)

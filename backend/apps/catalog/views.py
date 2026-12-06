@@ -3,7 +3,13 @@ from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema
 from rest_framework.permissions import AllowAny
 from rest_framework.viewsets import ReadOnlyModelViewSet
 
-from .models import Category, Product, ProductAttributeValue
+from .models import (
+    Category,
+    Product,
+    ProductAttributeValue,
+    ProductGrind,
+    ProductWeight,
+)
 from .serializers import (
     CategorySerializer,
     ProductDetailSerializer,
@@ -53,12 +59,22 @@ class ProductViewSet(ReadOnlyModelViewSet):
 
     def get_queryset(self):
         queryset = (
-            Product.objects.filter(is_active=True, category__is_active=True)
+            Product.objects.filter(
+                is_active=True, category__is_active=True, base_price__gt=0
+            )
             .select_related("category")
-            .prefetch_related("images")
+            .prefetch_related(
+                "images",
+                Prefetch(
+                    "weights", queryset=ProductWeight.objects.filter(is_active=True)
+                ),
+            )
         )
         if self.action == "retrieve":
-            queryset = queryset.prefetch_related(
+            return queryset.prefetch_related(
+                Prefetch(
+                    "grinds", queryset=ProductGrind.objects.filter(is_active=True)
+                ),
                 Prefetch(
                     "attribute_values",
                     queryset=ProductAttributeValue.objects.filter(
@@ -66,9 +82,8 @@ class ProductViewSet(ReadOnlyModelViewSet):
                     )
                     .select_related("attribute")
                     .order_by("attribute__sort_order", "attribute__name"),
-                )
+                ),
             )
-            return queryset
 
         params = self.request.query_params
         category = params.get("category")
