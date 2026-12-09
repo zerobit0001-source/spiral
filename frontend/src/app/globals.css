@@ -1,26 +1,238 @@
-@import "tailwindcss";
+/* src/app/globals.css */
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ========================================
+   SPIRAL COFFEE — DESIGN TOKENS
+   Brand: Espresso & Cream
+======================================== */
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-persian: var(--font-estedad);
 }
+:root {
+  color-scheme: light;
+
+  /* Brand */
+  --brand-espresso: #30221b;
+  --brand-cream: #f7f3ed;
+  --brand-caramel: #b9824b;
+  --brand-mocha: #72513d;
+  --brand-white: #ffffff;
+  --brand-sand: #e7ded4;
+
+  /* shadcn semantic tokens */
+  --background: #f7f3ed;
+  --foreground: #30221b;
+
+  --card: #ffffff;
+  --card-foreground: #30221b;
+
+  --popover: #ffffff;
+  --popover-foreground: #30221b;
+
+  --primary: #30221b;
+  --primary-foreground: #ffffff;
+
+  --secondary: #e7ded4;
+  --secondary-foreground: #30221b;
+
+  --muted: #e7ded4;
+  --muted-foreground: #72513d;
+
+  --accent: #b9824b;
+  --accent-foreground: #30221b;
+
+  --destructive: #b5473c;
+  --destructive-foreground: #ffffff;
+
+  --border: #e7ded4;
+  --input: #e7ded4;
+  --ring: #b9824b;
+
+  /* Charts */
+  --chart-1: #b9824b;
+  --chart-2: #72513d;
+  --chart-3: #30221b;
+  --chart-4: #c9a47e;
+  --chart-5: #e7ded4;
+
+  /* Sidebar */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #30221b;
+  --sidebar-primary: #30221b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e7ded4;
+  --sidebar-accent-foreground: #30221b;
+  --sidebar-border: #e7ded4;
+  --sidebar-ring: #b9824b;
+
+  /* Radius */
+  --radius: 0.75rem;
+}
+
+/* ========================================
+   DARK THEME
+======================================== */
+
+.dark {
+  color-scheme: dark;
+
+  /* Brand */
+  --brand-espresso: #30221b;
+  --brand-cream: #f7f3ed;
+  --brand-caramel: #b9824b;
+  --brand-mocha: #72513d;
+  --brand-white: #ffffff;
+  --brand-sand: #e7ded4;
+
+  --background: #171411;
+  --foreground: #f5ede4;
+
+  --card: #241d18;
+  --card-foreground: #f5ede4;
+
+  --popover: #33271f;
+  --popover-foreground: #f5ede4;
+
+  --primary: #d5a16b;
+  --primary-foreground: #171411;
+
+  --secondary: #33271f;
+  --secondary-foreground: #f5ede4;
+
+  --muted: #33271f;
+  --muted-foreground: #b7a698;
+
+  --accent: #b9824b;
+  --accent-foreground: #171411;
+
+  --destructive: #e0786d;
+  --destructive-foreground: #171411;
+
+  --border: #45382e;
+  --input: #45382e;
+  --ring: #d5a16b;
+
+  /* Charts */
+  --chart-1: #d5a16b;
+  --chart-2: #b9824b;
+  --chart-3: #c9a47e;
+  --chart-4: #72513d;
+  --chart-5: #b7a698;
+
+  /* Sidebar */
+  --sidebar: #241d18;
+  --sidebar-foreground: #f5ede4;
+  --sidebar-primary: #d5a16b;
+  --sidebar-primary-foreground: #171411;
+  --sidebar-accent: #33271f;
+  --sidebar-accent-foreground: #f5ede4;
+  --sidebar-border: #45382e;
+  --sidebar-ring: #d5a16b;
+}
+
+/* ========================================
+   TAILWIND V4 THEME MAPPING
+======================================== */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-inter);
+  --font-persian: var(--font-estedad);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ========================================
+   BASE STYLES
+======================================== */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  ::selection {
+    background: var(--brand-caramel);
+    color: #ffffff;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Persian typography */
+.font-persian {
+  font-family: var(--font-estedad), sans-serif;
+}
+
+/* English typography */
+.font-english {
+  font-family: var(--font-inter), sans-serif;
 }
