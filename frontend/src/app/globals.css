@@ -10,8 +10,7 @@
    Brand: Espresso & Cream
 ======================================== */
 @theme inline {
-  --font-sans: var(--font-inter);
-  --font-persian: var(--font-estedad);
+  --font-sans: var(--font-estedad);
 }
 :root {
   color-scheme: light;
@@ -227,9 +226,13 @@
   }
 }
 
+body {
+  font-family: var(--font-estedad), var(--font-inter);
+}
+
 /* Persian typography */
 .font-persian {
-  font-family: var(--font-estedad), sans-serif;
+  font-family: var(--font-estedad), var(--font-inter), sans-serif;
 }
 
 /* English typography */

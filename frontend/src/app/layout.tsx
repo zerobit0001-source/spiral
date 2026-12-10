@@ -61,8 +61,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fa" suppressHydrationWarning>
-      <body className={`${estedad.variable} ${inter.variable}`}>
+    <html lang="fa" dir="rtl" suppressHydrationWarning>
+      <body className={`${estedad.variable}  ${inter.variable}`}>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
