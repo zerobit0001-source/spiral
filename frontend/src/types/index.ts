@@ -1,0 +1,169 @@
+/* =========================================
+   Common Types
+========================================= */
+
+export type Toman = number;
+
+export interface ApiError {
+  error: {
+    code: string;
+    message: string;
+    details: Record<string, string[]> | string[] | null;
+  };
+}
+
+export interface Paginated<T> {
+  count: number;
+  next: string | null;
+  previous: string | null;
+  results: T[];
+}
+
+/* =========================================
+   API Result
+   Frontend utility type
+========================================= */
+
+export type ApiResult<T> =
+  | {
+      ok: true;
+      data: T;
+    }
+  | {
+      ok: false;
+      error?: string;
+    };
+
+/* =========================================
+   Authentication
+========================================= */
+
+export interface User {
+  id: number;
+  phone_number: string;
+  first_name: string;
+  last_name: string;
+  email: string;
+  has_password: boolean;
+}
+
+export interface OtpRequestResult {
+  detail: string;
+  expires_in: number;
+  resend_after: number;
+}
+
+export interface TokenPair {
+  access: string;
+  refresh: string;
+}
+
+export interface OtpVerifyResult extends TokenPair {
+  is_new_user: boolean;
+  user: User;
+}
+
+export interface LoginResult extends TokenPair {
+  user: User;
+}
+
+/* =========================================
+   Addresses
+========================================= */
+
+export interface Address {
+  id: number;
+  title: string;
+  recipient_name: string;
+  recipient_phone: string;
+  province: string;
+  city: string;
+  address_line: string;
+  postal_code: string;
+  is_default: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+/* =========================================
+   Categories
+========================================= */
+
+export interface CategoryBrief {
+  id: number;
+  name: string;
+  slug: string;
+}
+
+export interface Category extends CategoryBrief {
+  description: string;
+  image: string | null;
+}
+
+/* =========================================
+   Products
+========================================= */
+
+export interface ProductListItem {
+  id: number;
+  name: string;
+  slug: string;
+  category: CategoryBrief;
+  short_description: string;
+  primary_image: string | null;
+  min_price: Toman | null;
+  in_stock: boolean;
+}
+
+export interface ProductImage {
+  id: number;
+  image: string;
+  alt_text: string;
+  sort_order: number;
+}
+
+export interface ProductAttribute {
+  name: string;
+  slug: string;
+  value: string;
+}
+
+export interface ProductGrind {
+  id: number;
+  name: string;
+}
+
+export interface ProductWeight {
+  id: number;
+  grams: number;
+  price: Toman;
+  is_available: boolean;
+}
+
+export interface ProductDetail {
+  id: number;
+  name: string;
+  slug: string;
+  category: CategoryBrief;
+  short_description: string;
+  description: string;
+  story: string;
+  images: ProductImage[];
+  attributes: ProductAttribute[];
+  grinds: ProductGrind[];
+  weights: ProductWeight[];
+  price_per_kg: Toman;
+  in_stock: boolean;
+  created_at: string;
+}
+
+export interface BlogPost {
+  id: number;
+  title: string;
+  slug: string;
+  excerpt: string;
+  cover_image: string | null;
+  category: string;
+  published_at: string; // ISO 8601
+  reading_time: number;
+}

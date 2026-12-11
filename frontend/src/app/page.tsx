@@ -9,6 +9,7 @@ import { FeaturedProductsSection } from "@/components/home/FeaturedProductsSecti
 import { BrandStorySection } from "@/components/home/BrandStorySection";
 import { CoffeeExperienceSection } from "@/components/home/CoffeeExperienceSection";
 import { FinalCTASection } from "@/components/home/FinalCTASection";
+import { LatestBlogSection } from "@/components/home/LatestBlogSection";
 
 const m = c.metadata;
 
@@ -70,6 +71,7 @@ export default function Home() {
         <BrandStorySection />
         <CoffeeExperienceSection />
         <FinalCTASection />
+        <LatestBlogSection />
       </main>
       <Footer />
       <script

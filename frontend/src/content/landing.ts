@@ -85,7 +85,11 @@ export const landingContent = {
     description:
       "اسپیرال از علاقه به قهوه تخصصی و تجربه‌ی کشف طعم‌های تازه شکل گرفته است. می‌خواهیم انتخاب قهوه ساده و لذت‌بخش باشد، چه تازه شروع کرده باشی و چه سال‌هاست قهوه دم می‌کنی.",
     cta: { label: "درباره ما", href: "/about" },
-    image: { src: "/images/story.jpg", width: 1200, height: 900 },
+    image: {
+      src: "/images/landing/hero background.jpeg",
+      width: 1200,
+      height: 900,
+    },
     imageAlt: "قهوه‌ی تازه آسیاب‌شده و ابزار دم‌آوری",
   },
   coffeeExperience: {
@@ -98,6 +102,23 @@ export const landingContent = {
       { title: "آسیاب", text: "نوع آسیاب مناسب روش دم‌آوری‌ات را انتخاب کن." },
     ],
     cta: { label: "شروع انتخاب", href: "/shop" },
+  },
+  blog: {
+    heading: "مجله اسپیرال",
+    description: "درباره قهوه، طعم‌ها و دنیای دم‌آوری بیشتر بدان.",
+    viewAllLabel: "مشاهده همه مقالات",
+    viewAllHref: "/blog",
+    emptyState: "هنوز مقاله‌ای منتشر نشده است.",
+    errorState: "دریافت مقالات ممکن نشد.",
+  },
+  latestBlog: {
+    heading: "مجله اسپیرال",
+    description: "درباره قهوه، طعم‌ها و دنیای دم‌آوری بیشتر بدان.",
+    viewAllLabel: "مشاهده همه مقالات",
+    viewAllHref: "/blog",
+    readMoreLabel: "مطالعه مقاله",
+    readingTimeSuffix: "دقیقه مطالعه",
+    noImageLabel: "بدون تصویر",
   },
   finalCta: {
     heading: "وقت کشف قهوه بعدی توست.",

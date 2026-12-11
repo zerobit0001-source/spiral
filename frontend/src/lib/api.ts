@@ -35,12 +35,6 @@ async function getList<T>(path: string): Promise<Result<T>> {
   }
 }
 
-export const getCategories = () => getList<Category>("/api/v1/categories/");
-
-export async function getFeaturedProducts(limit = 4): Promise<Result<Product>> {
-  const r = await getList<Product>("/api/v1/products/");
-  return r.ok ? { ok: true, data: r.data.slice(0, limit) } : r;
-}
 
 // مسیرهای دسته و محصول؛ در صورت تفاوت در پروژه همین‌جا اصلاح شود
 export const categoryHref = (slug: string) => `/shop?category=${encodeURIComponent(slug)}`;
