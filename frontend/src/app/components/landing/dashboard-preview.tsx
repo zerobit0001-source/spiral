@@ -1,0 +1,33 @@
+import { dashboardShots } from "@/config/landing";
+import { Section, SectionHeading } from "./ui";
+
+export function DashboardPreview() {
+  const shots = dashboardShots.filter((shot) => shot.enabled);
+
+  return (
+    <Section id="dashboard" labelledBy="dashboard-title">
+      <SectionHeading
+        id="dashboard-title"
+        eyebrow="پنل مدیریت"
+        title="کنترل کامل منو از یک پنل"
+        description="نگاهی به بخش‌های اصلی پنل مدیریت."
+      />
+
+      <ul className="grid gap-6 md:grid-cols-2">
+        {shots.map((shot, index) => (
+          <li
+            key={shot.id}
+            className={`${index === 0 ? "md:col-span-2" : ""} overflow-hidden rounded-2xl border border-ink/10 bg-white p-2`}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={shot.src}
+              alt={shot.description}
+              className="h-full w-full rounded-xl"
+            />
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}

@@ -1,0 +1,26 @@
+import { requestHref } from "@/config/landing";
+import { Section, LinkButton } from "./ui";
+
+export function GettingStarted() {
+  return (
+    <Section id="contact" labelledBy="getting-started-title">
+      <div className="mx-auto max-w-3xl rounded-3xl border border-ink/10 bg-white px-6 py-12 text-center sm:px-12">
+        <h2
+          id="getting-started-title"
+          className="text-2xl font-bold leading-[1.7] text-ink sm:text-3xl"
+        >
+          برای راه‌اندازی منوی دیجیتال آماده‌ای؟
+        </h2>
+        <p className="mt-4 text-base leading-9 text-ink/75">
+          برای آشنایی با شرایط راه‌اندازی منوی دیجیتال و امکانات مناسب
+          کسب‌وکارت، با تیم منو لانژ در ارتباط باش.
+        </p>
+        <div className="mt-8 flex justify-center">
+          <LinkButton href={requestHref} withArrow>
+            درخواست راه‌اندازی منو
+          </LinkButton>
+        </div>
+      </div>
+    </Section>
+  );
+}
