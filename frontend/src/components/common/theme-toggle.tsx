@@ -5,7 +5,7 @@ import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
 import { Button } from "../ui/button";
 
-export function ThemeToggle() {
+export function ThemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -19,7 +19,7 @@ export function ThemeToggle() {
     <Button
       type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      size=""
+      size="default"
       disabled={!mounted}
       aria-label={
         mounted
@@ -29,6 +29,7 @@ export function ThemeToggle() {
           : "تغییر تم"
       }
       title={mounted ? (isDark ? "حالت روشن" : "حالت تیره") : "تغییر تم"}
+      className={className}
     >
       {mounted ? (
         isDark ? (

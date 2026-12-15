@@ -19,6 +19,8 @@ import {
 } from "lucide-react";
 
 import { landingContent as c } from "@/content/landing";
+import { ThemeToggle } from "../common/theme-toggle";
+import { Button } from "../ui/button";
 
 const navIcons: Record<string, LucideIcon> = {
   "/": Home,
@@ -115,16 +117,18 @@ export function MobileNav() {
 
             <span className="text-xs text-muted-foreground">{m.tagline}</span>
           </Link>
-
-          <button
-            ref={closeBtn}
-            type="button"
-            onClick={() => setOpen(false)}
-            aria-label={c.a11y.closeMenu}
-            className="inline-flex size-10 items-center justify-center rounded-full transition-colors hover:bg-muted"
-          >
-            <X className="size-5" />
-          </button>
+          <span className="flex items-center">
+            <ThemeToggle />
+            <Button
+              ref={closeBtn}
+              onClick={() => setOpen(false)}
+              aria-label={c.a11y.closeMenu}
+              variant="destructive"
+              className=""
+            >
+              <X className="size-5" />
+            </Button>
+          </span>
         </div>
 
         {/* Navigation Links */}
