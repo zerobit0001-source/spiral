@@ -167,3 +167,23 @@ export interface BlogPost {
   published_at: string; // ISO 8601
   reading_time: number;
 }
+
+export interface Category {
+  id: number;
+  name: string;
+  slug: string;
+  description: string;
+  image: string | null;
+}
+
+export interface Product {
+  id: number;
+  name: string;
+  slug: string;
+  category: Pick<Category, "id" | "name" | "slug">;
+  short_description: string;
+  primary_image: string | null;
+  min_price: number; // تومان؛ از داده می‌آید و در فرانت محاسبه نمی‌شود
+  in_stock: boolean;
+  created_at?: string; // ISO؛ فقط برای مرتب‌سازی جدیدترین/قدیمی‌ترین
+}

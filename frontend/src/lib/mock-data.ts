@@ -1,6 +1,7 @@
 import type {
   BlogPost,
   Category,
+  Product,
   ProductDetail,
   ProductListItem,
 } from "@/types";
@@ -160,8 +161,6 @@ export const mockProductDetail = {
   created_at: "2026-12-07T10:15:30.123456+03:30",
 } satisfies ProductDetail;
 
-import type { ProductListItem } from "@/types";
-
 export const mockFeaturedProducts = [
   {
     id: 1,
@@ -264,3 +263,202 @@ export const latestBlogPosts: BlogPost[] = [
 export const getLatestBlogPosts = (limit = 3) =>
   latestBlogPosts.slice(0, limit);
 
+export const shopCategories: Category[] = [
+  {
+    id: 1,
+    name: "قهوه تخصصی",
+    slug: "specialty-coffee",
+    description:
+      "قهوه‌ی تخصصی به قهوه‌هایی گفته می‌شود که با دقت بیشتری انتخاب و برشته می‌شوند و طعم هر مبدأ در آن‌ها بهتر دیده می‌شود. در این دسته قهوه‌هایی از مبدأهای مختلف را کنار هم می‌بینی تا طعم‌های متفاوت را امتحان کنی.\n\nاگر تازه شروع کرده‌ای، یک بسته‌ی کوچک بردار و با روش دم‌آوری آشنایت امتحانش کن؛ می‌توانی وزن و آسیاب را در صفحه‌ی هر محصول انتخاب کنی.",
+    image: null,
+  },
+  {
+    id: 2,
+    name: "اسپرسو",
+    slug: "espresso",
+    description:
+      "قهوه‌های این دسته برای دم‌آوری با دستگاه اسپرسو یا موکاپات انتخاب شده‌اند. برای اسپرسو معمولاً آسیاب ریزتری لازم است و درجه‌ی آسیاب روی نتیجه‌ی نهایی اثر زیادی دارد.",
+    image: null,
+  },
+  {
+    id: 3,
+    name: "قهوه فیلتر",
+    slug: "filter-coffee",
+    description:
+      "قهوه‌های فیلتر برای روش‌هایی مثل ورتز، کمکس، اروپرس و فرنچ‌پرس مناسب‌اند. در این روش‌ها آسیاب متوسط‌تر است و جزئیات طعم بیشتر به چشم می‌آید.",
+    image: null,
+  },
+  {
+    id: 4,
+    name: "بلندها",
+    slug: "coffee-blends",
+    description:
+      "بلندها از ترکیب چند قهوه ساخته می‌شوند تا طعمی متعادل و آشنا داشته باشند. اگر دنبال انتخابی ساده برای هر روز هستی، از این دسته شروع کن.",
+    image: null,
+  },
+];
+
+export const getShopCategoryBySlug = (slug: string) =>
+  shopCategories.find((c) => c.slug === slug);
+
+const cat = (id: number) => {
+  const { name, slug } = shopCategories.find((c) => c.id === id)!;
+  return { id, name, slug };
+};
+
+export const shopProducts: Product[] = [
+  {
+    id: 1,
+    name: "اتیوپی یرگاچف",
+    slug: "ethiopia-yirgacheffe",
+    category: cat(1),
+    short_description: "قهوه‌ی تک‌مبدأ از اتیوپی، مناسب دم‌آوری فیلتر.",
+    primary_image: "/images/hero.jpg",
+    min_price: 520000,
+    in_stock: true,
+    created_at: "2026-11-20T09:00:00+03:30",
+  },
+  {
+    id: 2,
+    name: "کلمبیا هویلا",
+    slug: "colombia-huila",
+    category: cat(1),
+    short_description: "قهوه‌ی تک‌مبدأ از کلمبیا برای دم‌آوری روزمره.",
+    primary_image: "/images/story.jpg",
+    min_price: 480000,
+    in_stock: true,
+    created_at: "2026-11-05T09:00:00+03:30",
+  },
+  {
+    id: 3,
+    name: "کنیا ای‌ای",
+    slug: "kenya-aa",
+    category: cat(1),
+    short_description: "قهوه‌ی تک‌مبدأ از کنیا با درجه‌بندی AA.",
+    primary_image: "/images/hero.jpg",
+    min_price: 560000,
+    in_stock: false,
+    created_at: "2026-10-22T09:00:00+03:30",
+  },
+  {
+    id: 4,
+    name: "گواتمالا آنتیگوا",
+    slug: "guatemala-antigua",
+    category: cat(1),
+    short_description: "قهوه‌ی تک‌مبدأ از منطقه‌ی آنتیگوا در گواتمالا.",
+    primary_image: null,
+    min_price: 495000,
+    in_stock: true,
+    created_at: "2026-09-30T09:00:00+03:30",
+  },
+  {
+    id: 5,
+    name: "اسپرسو کلاسیک",
+    slug: "classic-espresso",
+    category: cat(2),
+    short_description: "بلند مخصوص اسپرسو برای استفاده‌ی روزانه.",
+    primary_image: "/images/story.jpg",
+    min_price: 430000,
+    in_stock: true,
+    created_at: "2026-11-12T09:00:00+03:30",
+  },
+  {
+    id: 6,
+    name: "اسپرسو رست تیره",
+    slug: "dark-roast-espresso",
+    category: cat(2),
+    short_description: "رست تیره برای دستگاه اسپرسو و موکاپات.",
+    primary_image: "/images/hero.jpg",
+    min_price: 410000,
+    in_stock: true,
+    created_at: "2026-10-10T09:00:00+03:30",
+  },
+  {
+    id: 7,
+    name: "اسپرسو برزیل سانتوس",
+    slug: "brazil-santos-espresso",
+    category: cat(2),
+    short_description: "قهوه‌ی برزیلی برای دم‌آوری اسپرسو.",
+    primary_image: "/images/story.jpg",
+    min_price: 445000,
+    in_stock: false,
+    created_at: "2026-08-18T09:00:00+03:30",
+  },
+  {
+    id: 8,
+    name: "اسپرسو هاوس",
+    slug: "house-espresso",
+    category: cat(2),
+    short_description: "ترکیب خانگی اسپیرال برای اسپرسو.",
+    primary_image: null,
+    min_price: 420000,
+    in_stock: true,
+    created_at: "2026-07-25T09:00:00+03:30",
+  },
+  {
+    id: 9,
+    name: "فیلتر اتیوپی گدئو",
+    slug: "ethiopia-gedeo-filter",
+    category: cat(3),
+    short_description: "قهوه‌ی اتیوپی برای ورتز و کمکس.",
+    primary_image: "/images/hero.jpg",
+    min_price: 540000,
+    in_stock: true,
+    created_at: "2026-11-26T09:00:00+03:30",
+  },
+  {
+    id: 10,
+    name: "فیلتر کلمبیا نارینیو",
+    slug: "colombia-narino-filter",
+    category: cat(3),
+    short_description: "قهوه‌ی کلمبیایی برای اروپرس و فرنچ‌پرس.",
+    primary_image: "/images/story.jpg",
+    min_price: 505000,
+    in_stock: true,
+    created_at: "2026-09-14T09:00:00+03:30",
+  },
+  {
+    id: 11,
+    name: "فیلتر روانداوی",
+    slug: "rwanda-filter",
+    category: cat(3),
+    short_description: "قهوه‌ی تک‌مبدأ از رواندا برای دم‌آوری فیلتر.",
+    primary_image: "/images/hero.jpg",
+    min_price: 515000,
+    in_stock: false,
+    created_at: "2026-06-30T09:00:00+03:30",
+  },
+  {
+    id: 12,
+    name: "بلند صبحانه",
+    slug: "breakfast-blend",
+    category: cat(4),
+    short_description: "ترکیبی متعادل برای دم‌آوری صبح‌ها.",
+    primary_image: "/images/story.jpg",
+    min_price: 390000,
+    in_stock: true,
+    created_at: "2026-10-28T09:00:00+03:30",
+  },
+  {
+    id: 13,
+    name: "بلند شب",
+    slug: "evening-blend",
+    category: cat(4),
+    short_description: "ترکیبی ملایم برای فرنچ‌پرس و موکاپات.",
+    primary_image: null,
+    min_price: 385000,
+    in_stock: true,
+    created_at: "2026-08-05T09:00:00+03:30",
+  },
+  {
+    id: 14,
+    name: "بلند سه‌مبدأ",
+    slug: "three-origin-blend",
+    category: cat(4),
+    short_description: "ترکیب سه قهوه از مبدأهای مختلف.",
+    primary_image: "/images/hero.jpg",
+    min_price: 455000,
+    in_stock: true,
+    created_at: "2026-05-17T09:00:00+03:30",
+  },
+];
