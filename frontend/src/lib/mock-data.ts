@@ -462,3 +462,244 @@ export const shopProducts: Product[] = [
     created_at: "2026-05-17T09:00:00+03:30",
   },
 ];
+
+
+export const productDetails: ProductDetail[] = [
+  {
+    id: 1, name: "اتیوپی یرگاچف", slug: "ethiopia-yirgacheffe",
+    category: { id: 1, name: "قهوه تخصصی", slug: "specialty-coffee" },
+    short_description: "قهوه‌ی تک‌مبدأ از اتیوپی، مناسب دم‌آوری فیلتر.",
+    description: "قهوه‌ی تک‌مبدأ اتیوپی که برای دم‌آوری فیلتر انتخاب شده است. وزن و نوع آسیاب را از بالای همین صفحه انتخاب کن.",
+    story: "یرگاچف نام یک منطقه‌ی قهوه‌خیز در جنوب اتیوپی است. این معرفی نمونه است و جای توضیح واقعی محصول را می‌گیرد.",
+    images: [
+      { id: 11, image: "/images/hero.jpg", alt_text: "بسته‌ی قهوه‌ی اتیوپی یرگاچف", sort_order: 1 },
+      { id: 12, image: "/images/story.jpg", alt_text: "قهوه‌ی آسیاب‌شده کنار ابزار دم‌آوری", sort_order: 2 }
+    ],
+    attributes: [
+      { name: "مبدأ", slug: "origin", value: "اتیوپی" },
+      { name: "فرآوری", slug: "process", value: "شسته" },
+      { name: "درجه‌ی رست", slug: "roast", value: "روشن تا متوسط" },
+      { name: "روش پیشنهادی", slug: "brew-method", value: "ورتز یا کمکس" }
+    ],
+    grinds: [{ id: 4, name: "ورتز و فیلتر" }, { id: 3, name: "فرنچ‌پرس" }, { id: 5, name: "دانه کامل" }],
+    weights: [{ id: 11, grams: 250, price: 520000, is_available: true }, { id: 12, grams: 500, price: 988000, is_available: true }, { id: 13, grams: 1000, price: 1872000, is_available: true }],
+    price_per_kg: 1872000, in_stock: true, created_at: "2026-11-20T09:00:00+03:30",
+  },
+  {
+    id: 2, name: "کلمبیا هویلا", slug: "colombia-huila",
+    category: { id: 1, name: "قهوه تخصصی", slug: "specialty-coffee" },
+    short_description: "قهوه‌ی تک‌مبدأ از کلمبیا برای دم‌آوری روزمره.",
+    description: "قهوه‌ی تک‌مبدأ کلمبیا برای دم‌آوری روزمره با روش‌های مختلف.",
+    story: "این متن نمونه است و به‌جای داستان واقعی محصول قرار می‌گیرد.",
+    images: [
+      { id: 21, image: "/images/story.jpg", alt_text: "بسته‌ی قهوه‌ی کلمبیا هویلا", sort_order: 1 }
+    ],
+    attributes: [
+      { name: "مبدأ", slug: "origin", value: "کلمبیا" },
+      { name: "فرآوری", slug: "process", value: "شسته" },
+      { name: "درجه‌ی رست", slug: "roast", value: "متوسط" }
+    ],
+    grinds: [{ id: 1, name: "اسپرسو" }, { id: 2, name: "موکاپات" }, { id: 3, name: "فرنچ‌پرس" }, { id: 4, name: "ورتز و فیلتر" }, { id: 5, name: "دانه کامل" }],
+    weights: [{ id: 21, grams: 250, price: 480000, is_available: true }, { id: 22, grams: 500, price: 912000, is_available: true }, { id: 23, grams: 1000, price: 1728000, is_available: false }],
+    price_per_kg: 1728000, in_stock: true, created_at: "2026-11-05T09:00:00+03:30",
+  },
+  {
+    id: 3, name: "کنیا ای‌ای", slug: "kenya-aa",
+    category: { id: 1, name: "قهوه تخصصی", slug: "specialty-coffee" },
+    short_description: "قهوه‌ی تک‌مبدأ از کنیا با درجه‌بندی AA.",
+    description: "قهوه‌ی تک‌مبدأ کنیا. این محصول فعلاً ناموجود است.",
+    story: "داده‌ی نمایشی برای محصول ناموجود.",
+    images: [
+      { id: 31, image: "/images/hero.jpg", alt_text: "بسته‌ی قهوه‌ی کنیا ای‌ای", sort_order: 1 }
+    ],
+    attributes: [
+      { name: "مبدأ", slug: "origin", value: "کنیا" },
+      { name: "درجه‌بندی", slug: "grade", value: "AA" }
+    ],
+    grinds: [{ id: 4, name: "ورتز و فیلتر" }, { id: 3, name: "فرنچ‌پرس" }, { id: 5, name: "دانه کامل" }],
+    weights: [{ id: 31, grams: 250, price: 560000, is_available: false }, { id: 32, grams: 500, price: 1064000, is_available: false }],
+    price_per_kg: 4256000, in_stock: false, created_at: "2026-10-22T09:00:00+03:30",
+  },
+  {
+    id: 4, name: "گواتمالا آنتیگوا", slug: "guatemala-antigua",
+    category: { id: 1, name: "قهوه تخصصی", slug: "specialty-coffee" },
+    short_description: "قهوه‌ی تک‌مبدأ از منطقه‌ی آنتیگوا در گواتمالا.",
+    description: "قهوه‌ی تک‌مبدأ گواتمالا. این محصول عمداً تصویر ندارد تا حالت جایگزین دیده شود.",
+    story: "داده‌ی نمایشی.",
+    images: [],
+    attributes: [
+      { name: "مبدأ", slug: "origin", value: "گواتمالا" }
+    ],
+    grinds: [{ id: 1, name: "اسپرسو" }, { id: 2, name: "موکاپات" }, { id: 4, name: "ورتز و فیلتر" }],
+    weights: [{ id: 41, grams: 250, price: 495000, is_available: true }, { id: 42, grams: 500, price: 940000, is_available: true }],
+    price_per_kg: 3762000, in_stock: true, created_at: "2026-09-30T09:00:00+03:30",
+  },
+  {
+    id: 5, name: "اسپرسو کلاسیک", slug: "classic-espresso",
+    category: { id: 2, name: "اسپرسو", slug: "espresso" },
+    short_description: "بلند مخصوص اسپرسو برای استفاده‌ی روزانه.",
+    description: "بلند مخصوص اسپرسو. نوع آسیاب مناسب دستگاهت را انتخاب کن.",
+    story: "این متن نمونه است.",
+    images: [
+      { id: 51, image: "/images/story.jpg", alt_text: "بسته‌ی اسپرسو کلاسیک", sort_order: 3 },
+      { id: 52, image: "/images/hero.jpg", alt_text: "قهوه برای دستگاه اسپرسو", sort_order: 1 },
+      { id: 53, image: "/images/story.jpg", alt_text: "دانه‌های قهوه", sort_order: 2 }
+    ],
+    attributes: [
+      { name: "نوع", slug: "type", value: "بلند" },
+      { name: "درجه‌ی رست", slug: "roast", value: "متوسط تا تیره" },
+      { name: "روش پیشنهادی", slug: "brew-method", value: "دستگاه اسپرسو" }
+    ],
+    grinds: [{ id: 1, name: "اسپرسو" }, { id: 2, name: "موکاپات" }, { id: 5, name: "دانه کامل" }],
+    weights: [{ id: 51, grams: 250, price: 430000, is_available: true }, { id: 52, grams: 500, price: 817000, is_available: true }, { id: 53, grams: 1000, price: 1548000, is_available: true }],
+    price_per_kg: 1548000, in_stock: true, created_at: "2026-11-12T09:00:00+03:30",
+  },
+  {
+    id: 6, name: "اسپرسو رست تیره", slug: "dark-roast-espresso",
+    category: { id: 2, name: "اسپرسو", slug: "espresso" },
+    short_description: "رست تیره برای دستگاه اسپرسو و موکاپات.",
+    description: "رست تیره برای کسانی که دم‌آوری اسپرسو یا موکاپات را ترجیح می‌دهند.",
+    story: "این متن نمونه است.",
+    images: [
+      { id: 61, image: "/images/hero.jpg", alt_text: "بسته‌ی اسپرسو رست تیره", sort_order: 1 }
+    ],
+    attributes: [
+      { name: "درجه‌ی رست", slug: "roast", value: "تیره" },
+      { name: "روش پیشنهادی", slug: "brew-method", value: "اسپرسو و موکاپات" }
+    ],
+    grinds: [{ id: 1, name: "اسپرسو" }, { id: 2, name: "موکاپات" }],
+    weights: [{ id: 61, grams: 250, price: 410000, is_available: false }, { id: 62, grams: 500, price: 779000, is_available: true }, { id: 63, grams: 1000, price: 1476000, is_available: true }],
+    price_per_kg: 1476000, in_stock: true, created_at: "2026-10-10T09:00:00+03:30",
+  },
+  {
+    id: 7, name: "اسپرسو برزیل سانتوس", slug: "brazil-santos-espresso",
+    category: { id: 2, name: "اسپرسو", slug: "espresso" },
+    short_description: "قهوه‌ی برزیلی برای دم‌آوری اسپرسو.",
+    description: "قهوه‌ی برزیلی؛ فعلاً ناموجود.",
+    story: "داده‌ی نمایشی.",
+    images: [
+      { id: 71, image: "/images/story.jpg", alt_text: "بسته‌ی اسپرسو برزیل", sort_order: 1 }
+    ],
+    attributes: [
+      { name: "مبدأ", slug: "origin", value: "برزیل" }
+    ],
+    grinds: [{ id: 1, name: "اسپرسو" }, { id: 2, name: "موکاپات" }, { id: 5, name: "دانه کامل" }],
+    weights: [{ id: 71, grams: 250, price: 445000, is_available: false }, { id: 72, grams: 500, price: 846000, is_available: false }],
+    price_per_kg: 3382000, in_stock: false, created_at: "2026-08-18T09:00:00+03:30",
+  },
+  {
+    id: 8, name: "اسپرسو هاوس", slug: "house-espresso",
+    category: { id: 2, name: "اسپرسو", slug: "espresso" },
+    short_description: "ترکیب خانگی اسپیرال برای اسپرسو.",
+    description: "ترکیب خانگی اسپیرال. این محصول فقط به‌صورت دانه کامل عرضه می‌شود، پس انتخاب آسیاب ندارد.",
+    story: "این متن نمونه است.",
+    images: [
+      { id: 81, image: "/images/hero.jpg", alt_text: "بسته‌ی اسپرسو هاوس", sort_order: 1 }
+    ],
+    attributes: [
+      { name: "نوع", slug: "type", value: "بلند" },
+      { name: "عرضه", slug: "supply", value: "فقط دانه کامل" }
+    ],
+    grinds: [],
+    weights: [{ id: 81, grams: 250, price: 420000, is_available: true }, { id: 82, grams: 500, price: 798000, is_available: true }],
+    price_per_kg: 3192000, in_stock: true, created_at: "2026-07-25T09:00:00+03:30",
+  },
+  {
+    id: 9, name: "فیلتر اتیوپی گدئو", slug: "ethiopia-gedeo-filter",
+    category: { id: 3, name: "قهوه فیلتر", slug: "filter-coffee" },
+    short_description: "قهوه‌ی اتیوپی برای ورتز و کمکس.",
+    description: "قهوه‌ی اتیوپی برای دم‌آوری فیلتر.",
+    story: "این متن نمونه است.",
+    images: [
+      { id: 91, image: "/images/hero.jpg", alt_text: "بسته‌ی فیلتر اتیوپی گدئو", sort_order: 1 },
+      { id: 92, image: "/images/story.jpg", alt_text: "دم‌آوری فیلتر", sort_order: 2 }
+    ],
+    attributes: [
+      { name: "مبدأ", slug: "origin", value: "اتیوپی" },
+      { name: "فرآوری", slug: "process", value: "طبیعی" },
+      { name: "روش پیشنهادی", slug: "brew-method", value: "ورتز یا کمکس" }
+    ],
+    grinds: [{ id: 3, name: "فرنچ‌پرس" }, { id: 4, name: "ورتز و فیلتر" }, { id: 5, name: "دانه کامل" }],
+    weights: [{ id: 91, grams: 250, price: 540000, is_available: true }, { id: 92, grams: 500, price: 1026000, is_available: true }, { id: 93, grams: 1000, price: 1944000, is_available: true }],
+    price_per_kg: 1944000, in_stock: true, created_at: "2026-11-26T09:00:00+03:30",
+  },
+  {
+    id: 10, name: "فیلتر کلمبیا نارینیو", slug: "colombia-narino-filter",
+    category: { id: 3, name: "قهوه فیلتر", slug: "filter-coffee" },
+    short_description: "قهوه‌ی کلمبیایی برای اروپرس و فرنچ‌پرس.",
+    description: "قهوه‌ی کلمبیایی برای اروپرس و فرنچ‌پرس.",
+    story: "این متن نمونه است.",
+    images: [
+      { id: 101, image: "/images/story.jpg", alt_text: "بسته‌ی فیلتر کلمبیا", sort_order: 1 }
+    ],
+    attributes: [
+      { name: "مبدأ", slug: "origin", value: "کلمبیا" },
+      { name: "روش پیشنهادی", slug: "brew-method", value: "اروپرس و فرنچ‌پرس" }
+    ],
+    grinds: [{ id: 3, name: "فرنچ‌پرس" }, { id: 4, name: "ورتز و فیلتر" }, { id: 5, name: "دانه کامل" }],
+    weights: [{ id: 101, grams: 250, price: 505000, is_available: true }, { id: 102, grams: 500, price: 960000, is_available: true }, { id: 103, grams: 1000, price: 1818000, is_available: true }],
+    price_per_kg: 1818000, in_stock: true, created_at: "2026-09-14T09:00:00+03:30",
+  },
+  {
+    id: 11, name: "فیلتر روانداوی", slug: "rwanda-filter",
+    category: { id: 3, name: "قهوه فیلتر", slug: "filter-coffee" },
+    short_description: "قهوه‌ی تک‌مبدأ از رواندا برای دم‌آوری فیلتر.",
+    description: "قهوه‌ی رواندا؛ فعلاً ناموجود.",
+    story: "داده‌ی نمایشی.",
+    images: [
+      { id: 111, image: "/images/hero.jpg", alt_text: "بسته‌ی فیلتر رواندا", sort_order: 1 }
+    ],
+    attributes: [
+      { name: "مبدأ", slug: "origin", value: "رواندا" }
+    ],
+    grinds: [{ id: 3, name: "فرنچ‌پرس" }, { id: 4, name: "ورتز و فیلتر" }],
+    weights: [{ id: 111, grams: 250, price: 515000, is_available: false }, { id: 112, grams: 500, price: 978000, is_available: false }],
+    price_per_kg: 3914000, in_stock: false, created_at: "2026-06-30T09:00:00+03:30",
+  },
+  {
+    id: 12, name: "بلند صبحانه", slug: "breakfast-blend",
+    category: { id: 4, name: "بلندها", slug: "coffee-blends" },
+    short_description: "ترکیبی متعادل برای دم‌آوری صبح‌ها.",
+    description: "ترکیبی متعادل برای دم‌آوری صبح‌ها. این محصول عمداً ویژگی ثبت‌شده ندارد، پس تب ویژگی‌ها پنهان می‌شود.",
+    story: "این متن نمونه است.",
+    images: [
+      { id: 121, image: "/images/story.jpg", alt_text: "بسته‌ی بلند صبحانه", sort_order: 1 }
+    ],
+    attributes: [],
+    grinds: [{ id: 2, name: "موکاپات" }, { id: 3, name: "فرنچ‌پرس" }, { id: 4, name: "ورتز و فیلتر" }],
+    weights: [{ id: 121, grams: 250, price: 390000, is_available: true }, { id: 122, grams: 500, price: 741000, is_available: true }, { id: 123, grams: 1000, price: 1404000, is_available: true }],
+    price_per_kg: 1404000, in_stock: true, created_at: "2026-10-28T09:00:00+03:30",
+  },
+  {
+    id: 13, name: "بلند شب", slug: "evening-blend",
+    category: { id: 4, name: "بلندها", slug: "coffee-blends" },
+    short_description: "ترکیبی ملایم برای فرنچ‌پرس و موکاپات.",
+    description: "ترکیبی ملایم برای فرنچ‌پرس و موکاپات. این محصول داستان ندارد، پس تب داستان پنهان می‌شود.",
+    story: "",
+    images: [],
+    attributes: [
+      { name: "نوع", slug: "type", value: "بلند" }
+    ],
+    grinds: [{ id: 2, name: "موکاپات" }, { id: 3, name: "فرنچ‌پرس" }],
+    weights: [{ id: 131, grams: 250, price: 385000, is_available: true }, { id: 132, grams: 500, price: 732000, is_available: true }],
+    price_per_kg: 2926000, in_stock: true, created_at: "2026-08-05T09:00:00+03:30",
+  },
+  {
+    id: 14, name: "بلند سه‌مبدأ", slug: "three-origin-blend",
+    category: { id: 4, name: "بلندها", slug: "coffee-blends" },
+    short_description: "ترکیب سه قهوه از مبدأهای مختلف.",
+    description: "ترکیب سه قهوه از مبدأهای مختلف.",
+    story: "این متن نمونه است.",
+    images: [
+      { id: 141, image: "/images/hero.jpg", alt_text: "بسته‌ی بلند سه‌مبدأ", sort_order: 1 },
+      { id: 142, image: "/images/story.jpg", alt_text: "سه نوع دانه‌ی قهوه", sort_order: 2 }
+    ],
+    attributes: [
+      { name: "نوع", slug: "type", value: "بلند" },
+      { name: "تعداد مبدأ", slug: "origins", value: "سه" }
+    ],
+    grinds: [{ id: 1, name: "اسپرسو" }, { id: 2, name: "موکاپات" }, { id: 3, name: "فرنچ‌پرس" }, { id: 4, name: "ورتز و فیلتر" }, { id: 5, name: "دانه کامل" }],
+    weights: [{ id: 141, grams: 250, price: 455000, is_available: true }, { id: 142, grams: 500, price: 864000, is_available: true }, { id: 143, grams: 1000, price: 1638000, is_available: true }],
+    price_per_kg: 1638000, in_stock: true, created_at: "2026-05-17T09:00:00+03:30",
+  },
+];

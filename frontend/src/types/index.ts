@@ -187,3 +187,42 @@ export interface Product {
   in_stock: boolean;
   created_at?: string; // ISO؛ فقط برای مرتب‌سازی جدیدترین/قدیمی‌ترین
 }
+
+
+export interface ProductImage {
+  id: number;
+  image: string;
+  alt_text: string;
+  sort_order: number;
+}
+export interface ProductAttribute {
+  name: string;
+  slug: string;
+  value: string;
+}
+export interface ProductGrind {
+  id: number;
+  name: string;
+}
+export interface ProductWeight {
+  id: number;
+  grams: number;
+  price: number; // قیمت خرید (تومان)؛ مستقیم از داده خوانده می‌شود
+  is_available: boolean;
+}
+export interface ProductDetail {
+  id: number;
+  name: string;
+  slug: string;
+  category: CategoryBrief;
+  short_description: string;
+  description: string;
+  story: string;
+  images: ProductImage[];
+  attributes: ProductAttribute[];
+  grinds: ProductGrind[];
+  weights: ProductWeight[];
+  price_per_kg: number; // فقط اطلاعاتی؛ هرگز قیمت خرید نیست
+  in_stock: boolean;
+  created_at: string;
+}
