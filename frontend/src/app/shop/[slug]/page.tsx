@@ -10,16 +10,25 @@ import { ProductTabs } from "@/components/product/ProductTabs";
 import { RelatedProducts } from "@/components/product/RelatedProducts";
 import { productDetails } from "@/lib/mock-data";
 import { SITE_URL } from "@/lib/config";
-import { getProductDetail, getRelatedProducts, sortImages } from "@/lib/product";
+import {
+  getProductDetail,
+  getRelatedProducts,
+  sortImages,
+} from "@/lib/product";
 import { buildShopHref } from "@/lib/shop";
 import { productHref } from "@/lib/api";
 
 type Props = { params: Promise<{ slug: string }> };
 
 const safeDecode = (s: string) => {
-  try { return decodeURIComponent(s); } catch { return s; }
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s;
+  }
 };
-const abs = (path: string) => (/^https?:\/\//.test(path) ? path : `${SITE_URL}${path}`);
+const abs = (path: string) =>
+  /^https?:\/\//.test(path) ? path : `${SITE_URL}${path}`;
 
 export function generateStaticParams() {
   return productDetails.map((p) => ({ slug: p.slug }));
@@ -35,12 +44,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: product.short_description,
     alternates: { canonical: productHref(product.slug) },
     openGraph: {
-      type: "website", locale: "fa_IR", title, description: product.short_description,
+      type: "website",
+      locale: "fa_IR",
+      title,
+      description: product.short_description,
       url: productHref(product.slug),
-      ...(image ? { images: [{ url: image.image, alt: image.alt_text || product.name }] } : {}),
+      ...(image
+        ? {
+            images: [{ url: image.image, alt: image.alt_text || product.name }],
+          }
+        : {}),
     },
     twitter: {
-      card: image ? "summary_large_image" : "summary", title, description: product.short_description,
+      card: image ? "summary_large_image" : "summary",
+      title,
+      description: product.short_description,
       ...(image ? { images: [image.image] } : {}),
     },
   };
@@ -70,7 +88,10 @@ export default async function ProductPage({ params }: Props) {
         itemListElement: [
           { name: t.breadcrumb.home, url: abs("/") },
           { name: t.breadcrumb.shop, url: abs("/shop") },
-          { name: product.category.name, url: abs(buildShopHref({ categorySlug: product.category.slug })) },
+          {
+            name: product.category.name,
+            url: abs(buildShopHref({ categorySlug: product.category.slug })),
+          },
           { name: product.name, url: abs(productHref(product.slug)) },
         ].map((item, i) => ({ "@type": "ListItem", position: i + 1, ...item })),
       },
@@ -79,9 +100,19 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <>
-      <script type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <PurchaseProvider product={{ inStock: product.in_stock, weights: product.weights, grinds: product.grinds }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <PurchaseProvider
+        product={{
+          inStock: product.in_stock,
+          weights: product.weights,
+          grinds: product.grinds,
+        }}
+      >
         <div className="mx-auto max-w-7xl px-5 pb-16 pt-6 md:px-8 md:pt-8">
           <ProductBreadcrumb product={product} />
           <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-14">

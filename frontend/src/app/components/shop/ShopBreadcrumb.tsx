@@ -29,7 +29,7 @@ export function ShopBreadcrumb({ category, searching }: { category?: Category; s
             )}
             <BreadcrumbItem>
               {c.href ? (
-                <BreadcrumbLink asChild><Link href={c.href}>{c.label}</Link></BreadcrumbLink>
+                  <Link href={c.href}>{c.label}</Link>
               ) : (
                 <BreadcrumbPage>{c.label}</BreadcrumbPage>
               )}

@@ -5,7 +5,9 @@ import { ShopListing } from "../components/shop/ShopListing";
 
 type Props = { searchParams: Promise<RawSearchParams> };
 
-export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+export async function generateMetadata({
+  searchParams,
+}: Props): Promise<Metadata> {
   return buildShopMetadata(undefined, await searchParams);
 }
 

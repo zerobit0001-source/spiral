@@ -188,7 +188,6 @@ export interface Product {
   created_at?: string; // ISO؛ فقط برای مرتب‌سازی جدیدترین/قدیمی‌ترین
 }
 
-
 export interface ProductImage {
   id: number;
   image: string;
@@ -226,3 +225,16 @@ export interface ProductDetail {
   in_stock: boolean;
   created_at: string;
 }
+
+export type CartItem = {
+  id: string;
+  productId: number;
+  name: string;
+  origin: string;
+  category: string;
+  image: string;
+  weight: string;
+  grind: string | null;
+  unitPrice: number;
+  quantity: number;
+};
