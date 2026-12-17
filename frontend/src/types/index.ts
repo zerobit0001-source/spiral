@@ -260,3 +260,30 @@ export interface CartLine {
   unit_price: number; // price همان وزن از داده
   quantity: number;
 }
+
+export type RecipientField =
+  | "first_name"
+  | "last_name"
+  | "mobile"
+  | "province"
+  | "city"
+  | "address"
+  | "postal_code"
+  | "building_number"
+  | "unit_number"
+  | "notes";
+
+export type RecipientFormValues = Record<RecipientField, string>;
+export type RecipientErrors = Partial<Record<RecipientField, string>>;
+
+export interface ShippingMethod {
+  id: string;
+  title: string;
+  description: string; // بدون قیمت و زمان؛ هنوز تعریف نشده
+}
+
+export interface PaymentMethod {
+  id: string;
+  title: string;
+  description: string;
+}

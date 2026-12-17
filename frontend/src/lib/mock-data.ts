@@ -2,9 +2,11 @@ import type {
   BlogPost,
   CartItem,
   Category,
+  PaymentMethod,
   Product,
   ProductDetail,
   ProductListItem,
+  ShippingMethod,
 } from "@/types";
 
 /* =========================================
@@ -1015,4 +1017,21 @@ export const initialCartItems: CartItem[] = [
     grind_id: 2,
     quantity: 1,
   }, // ۵۰۰ گرم، موکاپات
+];
+
+export const shippingMethods: ShippingMethod[] = [
+  {
+    id: "standard",
+    title: "ارسال استاندارد",
+    description:
+      "هزینه و زمان ارسال پس از نهایی شدن اطلاعات سفارش مشخص می‌شود.",
+  },
+];
+
+export const paymentMethods: PaymentMethod[] = [
+  {
+    id: "online",
+    title: "پرداخت آنلاین",
+    description: "پرداخت از طریق درگاه اینترنتی. این بخش هنوز فعال نیست.",
+  },
 ];
