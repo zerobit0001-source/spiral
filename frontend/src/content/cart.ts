@@ -1,0 +1,46 @@
+export const cartContent = {
+  metadata: { title: "سبد خرید | اسپیرال" },
+  header: {
+    title: "سبد خرید",
+    description: "محصولات انتخابی‌ات را بررسی کن و تعداد هر کدام را تنظیم کن.",
+    countSuffix: "محصول در سبد",
+  },
+  list: { label: "محصولات سبد خرید" },
+  item: {
+    weight: "وزن",
+    grind: "آسیاب",
+    unitPrice: "قیمت واحد",
+    lineTotal: "جمع این محصول",
+    remove: "حذف از سبد",
+    quantity: "تعداد",
+    increase: "افزایش تعداد",
+    decrease: "کاهش تعداد",
+    weightUnitGram: "گرم",
+    weightUnitKg: "کیلوگرم",
+    imageFallback: "تصویر محصول موجود نیست",
+  },
+  summary: {
+    title: "خلاصه‌ی سفارش",
+    itemCount: "تعداد کالاها",
+    subtotal: "جمع محصولات",
+    shipping: "هزینه ارسال",
+    shippingPending: "محاسبه در مرحله بعد",
+    total: "مبلغ نهایی",
+    currency: "تومان",
+  },
+  actions: {
+    checkout: "ادامه فرایند خرید",
+    checkoutNote: "مرحله‌ی پرداخت هنوز فعال نشده است.",
+    continueShopping: "ادامه خرید",
+    shopHref: "/shop",
+  },
+  empty: {
+    title: "سبد خرید شما خالی است",
+    text: "هنوز محصولی به سبد اضافه نکرده‌ای. قهوه‌های اسپیرال را ببین و انتخاب کن.",
+    cta: "مشاهده محصولات",
+  },
+  announce: {
+    removed: "از سبد خرید حذف شد",
+    quantity: "تعداد",
+  },
+} as const;

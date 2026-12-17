@@ -226,15 +226,37 @@ export interface ProductDetail {
   created_at: string;
 }
 
-export type CartItem = {
-  id: string;
-  productId: number;
-  name: string;
-  origin: string;
-  category: string;
-  image: string;
-  weight: string;
-  grind: string | null;
-  unitPrice: number;
+// export type CartItem = {
+//   id: string;
+//   productId: number;
+//   name: string;
+//   origin: string;
+//   category: string;
+//   image: string;
+//   weight: string;
+//   grind: string | null;
+//   unitPrice: number;
+//   quantity: number;
+// };
+
+export interface CartItem {
+  id: number;
+  product_slug: string;
+  weight_id: number;
+  grind_id: number | null; // null برای محصولی که آسیاب ندارد
   quantity: number;
-};
+}
+
+/** نمای آماده‌ی نمایش یک ردیف سبد (سرور می‌سازد، کلاینت فقط می‌خواند). */
+export interface CartLine {
+  id: number;
+  slug: string;
+  name: string;
+  category: string;
+  image: string | null;
+  image_alt: string;
+  weight_grams: number;
+  grind_name: string | null;
+  unit_price: number; // price همان وزن از داده
+  quantity: number;
+}

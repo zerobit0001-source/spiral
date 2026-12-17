@@ -947,41 +947,72 @@ export const productDetails: ProductDetail[] = [
   },
 ];
 
-export const mockCartItems: CartItem[] = [
+// export const mockCartItems: CartItem[] = [
+//   {
+//     id: "ethiopia-guji-340-whole",
+//     productId: 1,
+//     name: "اتیوپی گوجی",
+//     origin: "Ethiopia · Guji",
+//     category: "قهوه تخصصی",
+//     image: "/images/landing/coffee pack.jpeg",
+//     weight: "۳۴۰ گرم",
+//     grind: "دانه کامل",
+//     unitPrice: 485000,
+//     quantity: 1,
+//   },
+//   {
+//     id: "colombia-huila-250-filter",
+//     productId: 2,
+//     name: "کلمبیا هویلا",
+//     origin: "Colombia · Huila",
+//     category: "قهوه دمی",
+//     image: "/images/landing/coffee pack.jpeg",
+//     weight: "۲۵۰ گرم",
+//     grind: "مناسب V60",
+//     unitPrice: 395000,
+//     quantity: 2,
+//   },
+//   {
+//     id: "house-blend-500-espresso",
+//     productId: 3,
+//     name: "اسپیرال هاوس بلند",
+//     origin: "House Blend",
+//     category: "ترکیب اختصاصی",
+//     image: "/images/landing/coffee pack.jpeg",
+//     weight: "۵۰۰ گرم",
+//     grind: null,
+//     unitPrice: 620000,
+//     quantity: 1,
+//   },
+// ];
+
+export const initialCartItems: CartItem[] = [
   {
-    id: "ethiopia-guji-340-whole",
-    productId: 1,
-    name: "اتیوپی گوجی",
-    origin: "Ethiopia · Guji",
-    category: "قهوه تخصصی",
-    image: "/images/landing/coffee pack.jpeg",
-    weight: "۳۴۰ گرم",
-    grind: "دانه کامل",
-    unitPrice: 485000,
-    quantity: 1,
-  },
-  {
-    id: "colombia-huila-250-filter",
-    productId: 2,
-    name: "کلمبیا هویلا",
-    origin: "Colombia · Huila",
-    category: "قهوه دمی",
-    image: "/images/landing/coffee pack.jpeg",
-    weight: "۲۵۰ گرم",
-    grind: "مناسب V60",
-    unitPrice: 395000,
+    id: 1,
+    product_slug: "ethiopia-yirgacheffe",
+    weight_id: 12,
+    grind_id: 4,
     quantity: 2,
-  },
+  }, // ۵۰۰ گرم، ورتز و فیلتر
   {
-    id: "house-blend-500-espresso",
-    productId: 3,
-    name: "اسپیرال هاوس بلند",
-    origin: "House Blend",
-    category: "ترکیب اختصاصی",
-    image: "/images/landing/coffee pack.jpeg",
-    weight: "۵۰۰ گرم",
-    grind: null,
-    unitPrice: 620000,
+    id: 2,
+    product_slug: "house-espresso",
+    weight_id: 81,
+    grind_id: null,
     quantity: 1,
-  },
+  }, // ۲۵۰ گرم، بدون آسیاب
+  {
+    id: 3,
+    product_slug: "classic-espresso",
+    weight_id: 53,
+    grind_id: 1,
+    quantity: 1,
+  }, // ۱ کیلوگرم، اسپرسو
+  {
+    id: 4,
+    product_slug: "three-origin-blend",
+    weight_id: 142,
+    grind_id: 2,
+    quantity: 1,
+  }, // ۵۰۰ گرم، موکاپات
 ];

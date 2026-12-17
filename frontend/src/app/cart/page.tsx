@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
-import CartClient from "@/components/cart/cart-client";
+import { CartView } from "@/components/cart/CartView";
+import { cartContent as t } from "@/content/cart";
+import { resolveCartItems } from "@/lib/cart";
+import { initialCartItems } from "@/lib/mock-data";
 
 export const metadata: Metadata = {
-  title: "سبد خرید | اسپیرال کافی",
-  description: "مرور و مدیریت محصولات انتخاب‌شده در سبد خرید اسپیرال کافی.",
+  title: { absolute: t.metadata.title },
   robots: { index: false, follow: false },
 };
 
 export default function CartPage() {
-  return <CartClient />;
+  // داده‌ی اولیه روی سرور ساخته می‌شود؛ فقط ردیف‌های ساده به کلاینت می‌رسند
+  return <CartView initialLines={resolveCartItems(initialCartItems)} />;
 }
