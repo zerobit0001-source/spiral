@@ -15,9 +15,7 @@ type LoginPageProps = {
 export default async function LoginPage({ searchParams }: LoginPageProps) {
   const { redirect } = await searchParams;
   const redirectTo =
-    redirect?.startsWith("/") && !redirect.startsWith("//")
-      ? redirect
-      : "/";
+    redirect?.startsWith("/") && !redirect.startsWith("//") ? redirect : "/";
 
   return <AuthFlow redirectTo={redirectTo} />;
 }
