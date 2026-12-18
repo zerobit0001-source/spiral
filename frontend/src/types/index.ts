@@ -47,24 +47,45 @@ export interface User {
   has_password: boolean;
 }
 
+export interface OtpRequestPayload {
+  phone_number: string;
+}
+
 export interface OtpRequestResult {
   detail: string;
   expires_in: number;
   resend_after: number;
 }
 
-export interface TokenPair {
-  access: string;
-  refresh: string;
+export interface OtpVerifyPayload {
+  phone_number: string;
+  code: string;
 }
 
-export interface OtpVerifyResult extends TokenPair {
+/** Browser-safe result. JWTs are only stored in HttpOnly cookies. */
+export interface OtpVerifyResponse {
   is_new_user: boolean;
   user: User;
 }
 
-export interface LoginResult extends TokenPair {
+export interface LoginPayload {
+  phone_number: string;
+  password: string;
+}
+
+/** Browser-safe result. JWTs are only stored in HttpOnly cookies. */
+export interface LoginResponse {
   user: User;
+}
+
+export interface PasswordResetPayload {
+  phone_number: string;
+  code: string;
+  new_password: string;
+}
+
+export interface PasswordResetResponse {
+  detail: string;
 }
 
 /* =========================================
