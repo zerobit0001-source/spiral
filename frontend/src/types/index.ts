@@ -88,6 +88,8 @@ export interface PasswordResetResponse {
   detail: string;
 }
 
+export type PaymentStatus = "success" | "failed" | "pending";
+
 /* =========================================
    Addresses
 ========================================= */
