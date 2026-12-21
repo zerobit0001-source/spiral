@@ -1,5 +1,8 @@
 import { contactContent } from "@/content/contact";
-import { AboutContainer, AboutSectionHeading } from "@/components/about/about-primitives";
+import {
+  AboutContainer,
+  AboutSectionHeading,
+} from "@/components/about/about-primitives";
 import { ContactForm } from "@/components/contact/contact-form";
 
 export function ContactFormSection() {
@@ -19,7 +22,7 @@ export function ContactFormSection() {
               subtitle={subtitle}
             />
           </div>
-          <div className="rounded-xl bg-card p-6 ring-1 ring-foreground/10 md:p-8 lg:col-span-7">
+          <div className="rounded-xl bg-card p-5 ring-1 ring-foreground/10 sm:p-6 md:p-8 lg:col-span-7">
             <ContactForm />
           </div>
         </div>

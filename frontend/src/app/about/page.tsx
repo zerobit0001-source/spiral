@@ -16,12 +16,12 @@ export default function AboutPage() {
 
   return (
     // The root layout sets lang="fa" but no dir, so the page declares RTL itself.
-    <main dir="rtl">
+    <main dir="rtl" className="overflow-x-clip">
       <AboutHero />
       <AboutSplitSection
         id="about-story-title"
         content={story}
-        ratio="aspect-[4/5]"
+        ratio="aspect-[4/3] md:aspect-[4/5]"
       />
       <AboutPhilosophy />
       <AboutSplitSection

@@ -14,7 +14,7 @@ export function AboutPhilosophy() {
   return (
     <section
       aria-labelledby="about-philosophy-title"
-      className="relative overflow-hidden border-y bg-secondary/40 py-24 md:py-36"
+      className="relative overflow-hidden border-y bg-secondary/40 py-20 md:py-36"
     >
       <div
         aria-hidden="true"

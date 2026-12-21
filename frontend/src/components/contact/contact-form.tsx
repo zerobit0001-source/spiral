@@ -45,7 +45,7 @@ export function ContactForm() {
   const hasErrors = Object.keys(errors).length > 0;
 
   function handleChange(
-    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) {
     const name = event.target.name as ContactFieldName;
     const value = event.target.value;
@@ -98,7 +98,9 @@ export function ContactForm() {
         key={name}
         className={cn(
           "flex flex-col gap-2",
-          name === "subject" || name === "message" ? "md:col-span-2" : undefined
+          name === "subject" || name === "message"
+            ? "md:col-span-2"
+            : undefined,
         )}
       >
         <label htmlFor={id} className="font-persian text-sm font-medium">
@@ -167,7 +169,10 @@ export function ContactForm() {
             role="status"
             className="flex items-start gap-3 rounded-lg border border-dashed border-foreground/25 bg-secondary/50 px-4 py-3"
           >
-            <Info aria-hidden="true" className="mt-1 size-4 shrink-0 text-foreground" />
+            <Info
+              aria-hidden="true"
+              className="mt-1 size-4 shrink-0 text-foreground"
+            />
             <LocalizedText
               as="p"
               text={form.demoSuccess}
@@ -177,8 +182,16 @@ export function ContactForm() {
         ) : null}
       </div>
 
-      <Button type="submit" size="lg" className="h-12 self-start px-8 text-base">
-        <LocalizedText as="span" text={form.submitLabel} className="font-medium" />
+      <Button
+        type="submit"
+        size="lg"
+        className="h-12 w-full px-8 text-base sm:w-auto sm:self-start"
+      >
+        <LocalizedText
+          as="span"
+          text={form.submitLabel}
+          className="font-medium"
+        />
       </Button>
     </form>
   );

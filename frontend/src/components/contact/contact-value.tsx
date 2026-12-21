@@ -12,7 +12,11 @@ interface ContactValueProps {
  * Renders a contact value. Placeholders are visibly marked as "to complete"
  * and are never links; real values become links only when `href` is set.
  */
-export function ContactValue({ value, isPlaceholder, href }: ContactValueProps) {
+export function ContactValue({
+  value,
+  isPlaceholder,
+  href,
+}: ContactValueProps) {
   if (isPlaceholder) {
     return (
       <div
@@ -22,7 +26,7 @@ export function ContactValue({ value, isPlaceholder, href }: ContactValueProps) 
         <LocalizedText
           as="p"
           text={value}
-          className="text-sm leading-7 text-muted-foreground"
+          className="text-sm leading-7 text-muted-foreground break-words"
         />
         <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-foreground">
           <Pencil aria-hidden="true" className="size-3" strokeWidth={1.75} />
@@ -33,13 +37,17 @@ export function ContactValue({ value, isPlaceholder, href }: ContactValueProps) 
   }
 
   const text = (
-    <LocalizedText as="span" text={value} className="text-base leading-7" />
+    <LocalizedText
+      as="span"
+      text={value}
+      className="text-base leading-7 break-words"
+    />
   );
 
   return href ? (
     <a
       href={href}
-      className="inline-block rounded-sm underline-offset-4 outline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+      className="inline-flex min-h-11 items-center break-words rounded-sm underline-offset-4 outline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
     >
       {text}
     </a>

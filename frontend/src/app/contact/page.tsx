@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     // The root layout sets lang="fa" but no dir, so the page declares RTL itself.
-    <main dir="rtl">
+    <main dir="rtl" className="overflow-x-clip">
       <ContactHero />
       <ContactInfo />
       <ContactFormSection />

@@ -31,7 +31,7 @@ export function AboutCta() {
             href={href}
             className={cn(
               buttonVariants({ size: "lg" }),
-              "h-12 self-start px-8 text-base",
+              "h-12 w-full px-8 text-base sm:w-auto sm:self-start md:self-auto",
             )}
           >
             <LocalizedText as="span" text={label} className="font-medium" />

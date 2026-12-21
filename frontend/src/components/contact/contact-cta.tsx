@@ -28,7 +28,10 @@ export function ContactCta() {
           </div>
           <Link
             href={href}
-            className={cn(buttonVariants({ size: "lg" }), "h-12 self-start px-8 text-base")}
+            className={cn(
+              buttonVariants({ size: "lg" }),
+              "h-12 w-full px-8 text-base sm:w-auto sm:self-start md:self-auto",
+            )}
           >
             <LocalizedText as="span" text={label} className="font-medium" />
           </Link>
