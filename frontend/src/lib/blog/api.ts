@@ -11,6 +11,7 @@ import { MOCK_CATEGORIES, MOCK_POSTS } from "@/lib/blog/mock-data";
 import type {
   BlogCategory,
   BlogPaginated,
+  BlogPost,
   BlogPostSummary,
 } from "@/types/blog";
 
@@ -20,7 +21,9 @@ export async function getBlogCategories(): Promise<BlogCategory[]> {
   return MOCK_CATEGORIES;
 }
 
-export async function getBlogCategory(slug: string): Promise<BlogCategory | null> {
+export async function getBlogCategory(
+  slug: string,
+): Promise<BlogCategory | null> {
   return MOCK_CATEGORIES.find((category) => category.slug === slug) ?? null;
 }
 
@@ -34,7 +37,7 @@ export async function getBlogPosts({
   categorySlug,
 }: GetBlogPostsParams): Promise<BlogPaginated<BlogPostSummary>> {
   const filtered = MOCK_POSTS.filter(
-    (post) => !categorySlug || post.category.slug === categorySlug
+    (post) => !categorySlug || post.category.slug === categorySlug,
   ).sort((a, b) => b.published_at.localeCompare(a.published_at));
 
   const start = (page - 1) * BLOG_PAGE_SIZE;
@@ -66,7 +69,53 @@ export async function getBlogPosts({
           category,
           published_at,
           reading_time,
-        })
+        }),
       ),
+  };
+}
+
+export async function getBlogPost(slug: string): Promise<BlogPost | null> {
+  return MOCK_POSTS.find((post) => post.slug === slug) ?? null;
+}
+
+export async function getRelatedBlogPosts(
+  post: BlogPost,
+  limit = 3,
+): Promise<BlogPostSummary[]> {
+  return MOCK_POSTS.filter(
+    (item) => item.id !== post.id && item.category.slug === post.category.slug,
+  )
+    .sort((a, b) => b.published_at.localeCompare(a.published_at))
+    .slice(0, limit)
+    .map(
+      ({
+        id,
+        title,
+        slug,
+        excerpt,
+        cover_image,
+        cover_image_alt,
+        category,
+        published_at,
+        reading_time,
+      }) => ({
+        id,
+        title,
+        slug,
+        excerpt,
+        cover_image,
+        cover_image_alt,
+        category,
+        published_at,
+        reading_time,
+      }),
+    );
+}
+
+/** Sitemap data adapter; replace with published API records when blog endpoints are ready. */
+export async function getBlogSitemapData() {
+  return {
+    categories: MOCK_CATEGORIES,
+    posts: MOCK_POSTS,
   };
 }

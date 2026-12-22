@@ -239,3 +239,147 @@ body {
 .font-english {
   font-family: var(--font-inter), sans-serif;
 }
+
+/* Shared typography for HTML articles authored through Django Admin. */
+.blog-content > :first-child {
+  margin-top: 0;
+}
+.blog-content > :last-child {
+  margin-bottom: 0;
+}
+.blog-content p,
+.blog-content ul,
+.blog-content ol,
+.blog-content blockquote,
+.blog-content figure,
+.blog-content pre,
+.blog-content table {
+  margin-block: 1.5rem;
+}
+.blog-content h2 {
+  scroll-margin-top: 7rem;
+  margin-block: 2.75rem 1rem;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  line-height: 1.8;
+  font-weight: 700;
+  color: var(--foreground);
+}
+.blog-content h3 {
+  scroll-margin-top: 7rem;
+  margin-block: 2rem 0.75rem;
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  line-height: 1.9;
+  font-weight: 600;
+  color: var(--foreground);
+}
+.blog-content h4 {
+  margin-block: 1.5rem 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.blog-content p {
+  line-height: 2.15;
+}
+.blog-content a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.blog-content strong,
+.blog-content b {
+  color: var(--foreground);
+  font-weight: 700;
+}
+.blog-content ul,
+.blog-content ol {
+  padding-inline-start: 1.5rem;
+}
+.blog-content ul {
+  list-style: disc;
+}
+.blog-content ol {
+  list-style: decimal;
+}
+.blog-content li {
+  padding-inline-start: 0.35rem;
+  margin-block: 0.45rem;
+}
+.blog-content blockquote {
+  border-inline-start: 3px solid var(--primary);
+  padding: 0.75rem 1.25rem;
+  color: var(--muted-foreground);
+  background: var(--secondary);
+  border-radius: 0.5rem;
+}
+.blog-content figure {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+}
+.blog-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.875rem;
+}
+.blog-content figcaption {
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+  text-align: center;
+}
+.blog-content table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.blog-content th,
+.blog-content td {
+  min-width: 7rem;
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  text-align: start;
+}
+.blog-content th {
+  background: var(--secondary);
+  font-weight: 600;
+}
+.blog-content pre {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--secondary);
+  padding: 1rem;
+  direction: ltr;
+  text-align: left;
+}
+.blog-content code {
+  border-radius: 0.25rem;
+  background: var(--secondary);
+  padding: 0.1rem 0.3rem;
+  font-size: 0.9em;
+}
+.blog-content pre code {
+  padding: 0;
+  background: transparent;
+}
+.blog-content hr {
+  margin-block: 2.5rem;
+  border-color: var(--border);
+}
+.blog-content .blog-lead {
+  color: var(--muted-foreground);
+  font-size: 1.1rem;
+  line-height: 2.2;
+}
+.blog-content .blog-callout {
+  margin-block: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  background: var(--card);
+  padding: 1rem 1.25rem;
+}
+.blog-content .text-center {
+  text-align: center;
+}

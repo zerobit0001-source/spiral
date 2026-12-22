@@ -37,6 +37,8 @@ export interface BlogPost {
   /** Minutes */
   reading_time: number;
   tags: string[];
+  /** Sanitized at render time; never trusted as raw HTML. */
+  content_html: string;
   seo: BlogSeo;
 }
 

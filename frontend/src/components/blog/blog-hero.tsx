@@ -1,5 +1,13 @@
 import { LocalizedText } from "@/components/shared/localized-text";
 import { AboutContainer } from "@/components/about/about-primitives";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "../ui/breadcrumb";
 
 interface BlogHeroProps {
   title: string;
@@ -20,6 +28,31 @@ export function BlogHero({ title, subtitle, eyebrow }: BlogHeroProps) {
               className="text-sm font-semibold text-muted-foreground"
             />
           ) : null}
+          <Breadcrumb>
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink href="/">خانه</BreadcrumbLink>
+              </BreadcrumbItem>
+
+              <BreadcrumbSeparator />
+
+              {eyebrow ? (
+                <>
+                  <BreadcrumbItem>
+                    <BreadcrumbLink href="/blog">بلاگ</BreadcrumbLink>
+                  </BreadcrumbItem>
+                  <BreadcrumbSeparator />
+                  <BreadcrumbItem>
+                    <BreadcrumbPage>{title}</BreadcrumbPage>
+                  </BreadcrumbItem>
+                </>
+              ) : (
+                <BreadcrumbItem>
+                  <BreadcrumbPage>بلاگ</BreadcrumbPage>
+                </BreadcrumbItem>
+              )}
+            </BreadcrumbList>
+          </Breadcrumb>
           <LocalizedText
             as="h1"
             text={title}

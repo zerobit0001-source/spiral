@@ -5,7 +5,7 @@ import {
   type RenderProp,
 } from "@ui-sdk/react/primitive"
 import { cn } from "cn"
-import { ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
+import { ChevronLeft, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
 
 function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
   return (
@@ -85,11 +85,9 @@ function BreadcrumbSeparator({
       className={cn("[&>svg]:size-3.5", className)}
       {...props}
     >
-      {children ?? (
-        <ChevronRightIcon />
-      )}
+      {children ?? <ChevronLeft />}
     </li>
-  )
+  );
 }
 
 function BreadcrumbEllipsis({
