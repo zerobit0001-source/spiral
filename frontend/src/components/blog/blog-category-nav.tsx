@@ -11,9 +11,17 @@ interface BlogCategoryNavProps {
 }
 
 /** Real links to category archives. Scrolls sideways on phones. */
-export function BlogCategoryNav({ categories, activeSlug }: BlogCategoryNavProps) {
+export function BlogCategoryNav({
+  categories,
+  activeSlug,
+}: BlogCategoryNavProps) {
   const items = [
-    { key: "all", label: blogContent.nav.allLabel, href: "/blog", active: !activeSlug },
+    {
+      key: "all",
+      label: blogContent.nav.allLabel,
+      href: "/blog",
+      active: !activeSlug,
+    },
     ...categories.map((category) => ({
       key: category.slug,
       label: category.name,
@@ -34,7 +42,7 @@ export function BlogCategoryNav({ categories, activeSlug }: BlogCategoryNavProps
                 "font-persian inline-flex min-h-11 items-center rounded-full px-5 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 item.active
                   ? "bg-primary text-primary-foreground"
-                  : "text-foreground ring-1 ring-foreground/15 hover:bg-secondary"
+                  : "text-foreground ring-1 ring-foreground/15 hover:bg-secondary",
               )}
             >
               {item.label}
