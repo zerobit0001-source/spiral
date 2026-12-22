@@ -8,3 +8,10 @@ export function formatPrice(
   const n = Number(value);
   return Number.isFinite(n) ? nf.format(n) : null;
 }
+
+const faNumber = new Intl.NumberFormat("fa-IR");
+
+/** Formats a number with Persian digits, e.g. 12 → ۱۲. */
+export function formatNumber(value: number): string {
+  return faNumber.format(value);
+}
