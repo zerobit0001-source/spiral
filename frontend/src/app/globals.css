@@ -383,3 +383,83 @@ body {
 .blog-content .text-center {
   text-align: center;
 }
+
+
+
+/* ========================================
+   HOME HERO — FLOATING COFFEE BEANS
+======================================== */
+.hero-visual {
+  min-height: clamp(280px, 75vw, 560px);
+  overflow: visible;
+}
+
+.hero-bean {
+  position: absolute;
+  z-index: 20;
+  display: block;
+  width: clamp(76px, 18%, 150px);
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+  animation: hero-bean-wiggle 5.8s ease-in-out infinite;
+}
+
+.hero-bean-one {
+  top: 8%;
+  left: 4%;
+  width: clamp(82px, 21%, 165px);
+  animation-delay: -1.2s;
+  --bean-rotation: -18deg;
+}
+
+.hero-bean-two {
+  top: 12%;
+  right: 2%;
+  width: clamp(70px, 17%, 135px);
+  animation-delay: -3.4s;
+  --bean-rotation: 24deg;
+}
+
+.hero-bean-three {
+  right: 0;
+  bottom: 9%;
+  width: clamp(78px, 19%, 145px);
+  animation-delay: -2.1s;
+  --bean-rotation: -28deg;
+}
+
+.hero-bean-four {
+  bottom: 5%;
+  left: 3%;
+  width: clamp(68px, 16%, 125px);
+  animation-delay: -4.5s;
+  --bean-rotation: 16deg;
+}
+
+@keyframes hero-bean-wiggle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--bean-rotation, 0deg));
+  }
+  25% {
+    transform: translate3d(3px, -7px, 0)
+      rotate(calc(var(--bean-rotation, 0deg) + 5deg));
+  }
+  50% {
+    transform: translate3d(0, 2px, 0)
+      rotate(calc(var(--bean-rotation, 0deg) - 4deg));
+  }
+  75% {
+    transform: translate3d(-3px, -4px, 0)
+      rotate(calc(var(--bean-rotation, 0deg) + 3deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bean {
+    animation: none;
+  }
+}
