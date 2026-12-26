@@ -5,6 +5,7 @@ import { MobileNav } from "./MobileNav";
 import { ThemeToggle } from "../common/theme-toggle";
 import { Button } from "../ui/button";
 import { Container } from "@/components/shared/Container";
+import { HeaderActions } from "./HeaderActions";
 
 export function Header() {
   const { actions, navigation } = c.header;
@@ -63,15 +64,18 @@ export function Header() {
               <ShoppingBag className="size-4" />
             </Button>
           </Link>
-          <ThemeToggle className="hidden md:block" />
+          {/* <ThemeToggle className="hidden md:block" /> */}
           <Link
             href="/"
             className="font-english text-lg font-semibold tracking-[0.18em] block md:hidden"
           >
             {c.brand.name}
           </Link>
+          <HeaderActions actions={actions} />
         </div>
       </Container>
     </header>
   );
 }
+
+

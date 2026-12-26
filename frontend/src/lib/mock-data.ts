@@ -17,7 +17,7 @@ export const mockCategories = [
   {
     id: 1,
     name: "قهوه اسپرسو",
-    slug: "espresso-coffee",
+    slug: "espresso",
     description: "قهوه‌های مناسب تهیه اسپرسو و نوشیدنی‌های بر پایه آن.",
     image: null,
   },
@@ -38,7 +38,7 @@ export const mockCategories = [
   {
     id: 4,
     name: "قهوه تک‌خاستگاه",
-    slug: "single-origin",
+    slug: "specialty-coffee",
     description: "قهوه‌هایی با خاستگاه مشخص و ویژگی‌های طعمی منحصربه‌فرد.",
     image: null,
   },

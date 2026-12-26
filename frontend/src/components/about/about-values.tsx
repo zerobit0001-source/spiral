@@ -2,9 +2,9 @@ import { Compass, Eye, Gem, Heart, type LucideIcon } from "lucide-react";
 import { LocalizedText } from "@/components/shared/localized-text";
 import { aboutContent, type AboutIconName } from "@/content/about";
 import {
-  Container,
   AboutSectionHeading,
 } from "@/components/about/about-primitives";
+import { Container } from "../shared/Container";
 
 const ICONS: Record<AboutIconName, LucideIcon> = {
   gem: Gem,

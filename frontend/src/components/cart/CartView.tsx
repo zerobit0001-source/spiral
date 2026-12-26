@@ -283,13 +283,15 @@ export function CartView({ initialLines }: { initialLines: CartLine[] }) {
                 </dl>
 
                 {/* فعلاً بدون عملکرد: صفحه‌ی checkout هنوز وجود ندارد */}
-                <Button
-                  type="button"
-                  size="lg"
-                  className="h-12 w-full text-base"
-                >
-                  {t.actions.checkout}
-                </Button>
+                <Link href={"/checkout"}>
+                  <Button
+                    type="button"
+                    size="lg"
+                    className="h-12 w-full text-base"
+                  >
+                    {t.actions.checkout}
+                  </Button>
+                </Link>
                 <p className="text-center text-xs text-muted-foreground">
                   {t.actions.checkoutNote}
                 </p>

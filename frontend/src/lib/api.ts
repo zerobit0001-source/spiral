@@ -37,5 +37,5 @@ async function getList<T>(path: string): Promise<Result<T>> {
 
 
 // مسیرهای دسته و محصول؛ در صورت تفاوت در پروژه همین‌جا اصلاح شود
-export const categoryHref = (slug: string) => `/shop?category=${encodeURIComponent(slug)}`;
+export const categoryHref = (slug: string) => `/shop/category/${encodeURIComponent(slug)}`;
 export const productHref = (slug: string) => `/shop/${encodeURIComponent(slug)}`;

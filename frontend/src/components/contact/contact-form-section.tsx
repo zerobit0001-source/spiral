@@ -3,6 +3,7 @@ import {
   AboutSectionHeading,
 } from "@/components/about/about-primitives";
 import { ContactForm } from "@/components/contact/contact-form";
+import { Container } from "../shared/Container";
 
 export function ContactFormSection() {
   const { title, subtitle } = contactContent.form;
