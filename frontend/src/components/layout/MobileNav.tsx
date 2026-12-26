@@ -149,12 +149,12 @@ export function MobileNav() {
                 aria-current={active ? "page" : undefined}
                 className={`${itemBase} ${
                   active
-                    ? "bg-primary text-primary-foreground"
+                    ? "bg-primary text-primary-foreground text-sm"
                     : "text-foreground hover:bg-muted"
                 }`}
               >
-                <Icon className="size-5 shrink-0" />
-                <span>{item.label}</span>
+                <Icon className="size-4 shrink-0" />
+                <span className="text-sm">{item.label}</span>
               </Link>
             );
           })}
@@ -181,8 +181,8 @@ export function MobileNav() {
                     : "text-foreground hover:bg-muted"
                 }`}
               >
-                <Icon className="size-5 shrink-0" />
-                <span>{item.label}</span>
+                <Icon className="size-4 shrink-0" />
+                <span className="text-sm">{item.label}</span>
               </Link>
             );
           })}

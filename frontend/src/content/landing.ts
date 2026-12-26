@@ -9,18 +9,21 @@ export const landingContent = {
       "دنیای قهوه تخصصی را کشف کن و قهوه مناسب سلیقه‌ات را پیدا کن.",
     siteName: "اسپیرال",
   },
+
   mobileMenu: {
     tagline: "قهوه تخصصی",
     navTitle: "منو",
     accountTitle: "خرید و حساب",
     accountLinks: [
-      { label: "جستجو", href: "/shop" },
+      { label: "جستجو و محصولات", href: "/shop" },
       { label: "حساب کاربری", href: "/account" },
       { label: "سبد خرید", href: "/cart" },
     ],
     cta: { label: "مشاهده قهوه‌ها", href: "/shop" },
   },
+
   brand: { name: "SPIRAL", persianName: "اسپیرال" },
+
   a11y: {
     skipToContent: "پرش به محتوای اصلی",
     mainNav: "ناوبری اصلی",
@@ -32,12 +35,15 @@ export const landingContent = {
     account: "حساب کاربری",
     cart: "سبد خرید",
   },
+
   header: {
     navigation: [
       { label: "خانه", href: "/" },
       { label: "فروشگاه", href: "/shop" },
+      { label: "مجله", href: "/blog" },
       { label: "درباره ما", href: "/about" },
       { label: "تماس با ما", href: "/contact" },
+      { label: "سؤالات متداول", href: "/faq" },
     ],
     actions: {
       search: { href: "/shop" },
@@ -45,6 +51,7 @@ export const landingContent = {
       cart: { href: "/cart" },
     },
   },
+
   hero: {
     brandTitle: "SPIRAL COFFEE",
     heading: "قهوه، فراتر از یک عادت روزمره",
@@ -58,6 +65,7 @@ export const landingContent = {
     },
     imageAlt: "فنجان قهوه تازه دم‌شده روی میز",
   },
+
   categories: {
     heading: "دنیای قهوه را کشف کن",
     description: "بر اساس دسته‌بندی، قهوه‌های اسپیرال را مرور کن.",
@@ -67,6 +75,7 @@ export const landingContent = {
     errorState: "دریافت دسته‌بندی‌ها ممکن نشد. صفحه را دوباره بارگذاری کن.",
     noImageLabel: "بدون تصویر",
   },
+
   featuredProducts: {
     heading: "منتخب اسپیرال",
     description: "چند قهوه از فروشگاه برای شروع کشف.",
@@ -80,6 +89,7 @@ export const landingContent = {
     outOfStock: "ناموجود",
     noImageLabel: "بدون تصویر",
   },
+
   brandStory: {
     heading: "داستان اسپیرال",
     description:
@@ -92,6 +102,7 @@ export const landingContent = {
     },
     imageAlt: "قهوه‌ی تازه آسیاب‌شده و ابزار دم‌آوری",
   },
+
   coffeeExperience: {
     heading: "قهوه مناسب خودت را پیدا کن",
     description:
@@ -103,6 +114,7 @@ export const landingContent = {
     ],
     cta: { label: "شروع انتخاب", href: "/shop" },
   },
+
   blog: {
     heading: "مجله اسپیرال",
     description: "درباره قهوه، طعم‌ها و دنیای دم‌آوری بیشتر بدان.",
@@ -111,6 +123,7 @@ export const landingContent = {
     emptyState: "هنوز مقاله‌ای منتشر نشده است.",
     errorState: "دریافت مقالات ممکن نشد.",
   },
+
   latestBlog: {
     heading: "مجله اسپیرال",
     description: "درباره قهوه، طعم‌ها و دنیای دم‌آوری بیشتر بدان.",
@@ -120,26 +133,41 @@ export const landingContent = {
     readingTimeSuffix: "دقیقه مطالعه",
     noImageLabel: "بدون تصویر",
   },
+
   finalCta: {
     heading: "وقت کشف قهوه بعدی توست.",
     description: "قهوه‌های اسپیرال را ببین و سفارش بده.",
     buttonLabel: "رفتن به فروشگاه",
     href: "/shop",
   },
+
   footer: {
     description:
       "اسپیرال فروشگاه آنلاین قهوه تخصصی است؛ برای کشف و انتخاب قهوه مناسب سلیقه‌ی تو.",
+
     navigationTitle: "دسترسی سریع",
+    navigationLinks: [
+      { label: "خانه", href: "/" },
+      { label: "فروشگاه", href: "/shop" },
+      { label: "مجله اسپیرال", href: "/blog" },
+      { label: "درباره ما", href: "/about" },
+      { label: "تماس با ما", href: "/contact" },
+      { label: "پرسش‌های متداول", href: "/faq" },
+    ],
+
     storeTitle: "فروشگاه",
     storeLinks: [
       { label: "همه محصولات", href: "/shop" },
       { label: "سبد خرید", href: "/cart" },
+      { label: "حساب کاربری", href: "/account" },
     ],
-    // فقط در صورت وجود اطلاعات واقعی پر شود
+
     contact: { phone: "", email: "", address: "" },
     contactTitle: "تماس",
+
     social: [] as { label: string; href: string }[],
     socialTitle: "شبکه‌های اجتماعی",
+
     copyright: "© اسپیرال. تمامی حقوق محفوظ است.",
   },
 } as const;
