@@ -4,6 +4,8 @@ import { landingContent as c } from "@/content/landing";
 import { getLatestBlogPosts } from "@/lib/mock-data";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import { SectionHeading } from "./SectionHeading";
+import { Container } from "@/components/shared/Container";
+
 
 const nf = new Intl.NumberFormat("fa-IR");
 const dateFmt = new Intl.DateTimeFormat("fa-IR", {
@@ -17,7 +19,7 @@ export function LatestBlogSection() {
 
   return (
     <section aria-labelledby="blog-title" className="bg-card py-16 md:py-24">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
+      <Container className="px-5 md:px-8">
         <SectionHeading
           id="blog-title"
           title={t.heading}
@@ -85,7 +87,7 @@ export function LatestBlogSection() {
             </li>
           ))}
         </ul>
-      </div>
+      </Container>
     </section>
   );
 }

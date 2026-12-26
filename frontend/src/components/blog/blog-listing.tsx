@@ -1,11 +1,15 @@
 import { notFound } from "next/navigation";
-import { AboutContainer } from "@/components/about/about-primitives";
+import { Container } from "@/components/shared/Container";
 import { BlogCard } from "@/components/blog/blog-card";
 import { BlogCategoryNav } from "@/components/blog/blog-category-nav";
 import { BlogPagination } from "@/components/blog/blog-pagination";
 import { LocalizedText } from "@/components/shared/localized-text";
 import { blogContent } from "@/content/blog";
-import { BLOG_PAGE_SIZE, getBlogCategories, getBlogPosts } from "@/lib/blog/api";
+import {
+  BLOG_PAGE_SIZE,
+  getBlogCategories,
+  getBlogPosts,
+} from "@/lib/blog/api";
 
 interface BlogListingProps {
   page: number;
@@ -30,7 +34,7 @@ export async function BlogListing({
   if (page > totalPages) notFound();
 
   return (
-    <AboutContainer className="pb-16 md:pb-24">
+    <Container className="pb-16 md:pb-24">
       <BlogCategoryNav categories={categories} activeSlug={categorySlug} />
 
       <section aria-labelledby="blog-articles-title" className="mt-8 md:mt-10">
@@ -46,8 +50,18 @@ export async function BlogListing({
           </div>
         ) : (
           <div className="flex flex-col gap-2 rounded-xl border border-dashed border-foreground/25 px-6 py-16 text-center">
-            <LocalizedText as="p" align="center" text={blogContent.grid.emptyTitle} className="text-lg font-semibold" />
-            <LocalizedText as="p" align="center" text={blogContent.grid.emptyText} className="text-sm text-muted-foreground" />
+            <LocalizedText
+              as="p"
+              align="center"
+              text={blogContent.grid.emptyTitle}
+              className="text-lg font-semibold"
+            />
+            <LocalizedText
+              as="p"
+              align="center"
+              text={blogContent.grid.emptyText}
+              className="text-sm text-muted-foreground"
+            />
           </div>
         )}
       </section>
@@ -58,6 +72,6 @@ export async function BlogListing({
         basePath={basePath}
         query={query}
       />
-    </AboutContainer>
+    </Container>
   );
 }

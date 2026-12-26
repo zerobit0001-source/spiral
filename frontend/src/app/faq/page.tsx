@@ -3,7 +3,7 @@ import { faqContent } from "@/content/faq";
 import { FaqHero } from "@/components/faq/faq-hero";
 import { FaqExplorer } from "@/components/faq/faq-explorer";
 import { FaqContactCta } from "@/components/faq/faq-contact-cta";
-import { AboutContainer } from "@/components/about/about-primitives";
+import { Container } from "@/components/shared/Container";
 
 export const metadata: Metadata = {
   title: faqContent.seo.title,
@@ -16,14 +16,14 @@ export default function FaqPage() {
     <main dir="rtl" className="overflow-x-clip">
       <FaqHero />
       <div className="pb-16 md:pb-24">
-        <AboutContainer>
+        <Container>
           <FaqExplorer
             categories={faqContent.categories}
             items={faqContent.items}
             navLabel={faqContent.navLabel}
             placeholderBadge={faqContent.placeholderBadge}
           />
-        </AboutContainer>
+        </Container>
       </div>
       <FaqContactCta />
     </main>

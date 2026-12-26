@@ -1,5 +1,5 @@
 import { LocalizedText } from "@/components/shared/localized-text";
-import { AboutContainer } from "@/components/about/about-primitives";
+import { Container } from "@/components/shared/Container";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -19,7 +19,7 @@ interface BlogHeroProps {
 export function BlogHero({ title, subtitle, eyebrow }: BlogHeroProps) {
   return (
     <header className="pt-10 pb-8 md:pt-20 md:pb-12">
-      <AboutContainer>
+      <Container>
         <div className="flex max-w-2xl flex-col gap-4">
           {eyebrow ? (
             <LocalizedText
@@ -66,7 +66,7 @@ export function BlogHero({ title, subtitle, eyebrow }: BlogHeroProps) {
             />
           ) : null}
         </div>
-      </AboutContainer>
+      </Container>
     </header>
   );
 }

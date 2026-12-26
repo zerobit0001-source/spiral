@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { AboutContainer } from "@/components/about/about-primitives";
 import { BlogBreadcrumb } from "@/components/blog/blog-breadcrumb";
 import { ArticleHeader } from "@/components/blog/article/article-header";
 import { ArticleCover } from "@/components/blog/article/article-cover";
@@ -13,6 +12,7 @@ import { getBlogPost, getRelatedBlogPosts } from "@/lib/blog/api";
 import { extractArticleHeadings } from "@/lib/blog/sanitize-html";
 import { SITE_URL } from "@/lib/config";
 import { safeDecode } from "@/lib/blog/params";
+import { Container } from "@/components/shared/Container";
 
 type Props = { params: Promise<{ slug: string }> };
 const articlePath = (slug: string) => `/blog/${encodeURIComponent(slug)}`;
@@ -130,9 +130,9 @@ export default async function BlogArticlePage({ params }: Props) {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <AboutContainer className="pt-6 md:pt-8">
+      <Container className="pt-6 md:pt-8">
         <BlogBreadcrumb category={post.category} title={post.title} />
-        <div className="mx-auto mt-8 max-w-7xl">
+        <div className="mx-auto mt-8">
           <ArticleHeader post={post} />
           <ArticleCover post={post} />
           <div className="mt-8 grid min-w-0 gap-8 lg:mt-12 lg:grid-cols-[minmax(0,1fr)_250px] lg:items-start lg:gap-12 xl:grid-cols-[minmax(0,1fr)_280px]">
@@ -146,7 +146,7 @@ export default async function BlogArticlePage({ params }: Props) {
           </div>
           <RelatedArticles posts={relatedPosts} />
         </div>
-      </AboutContainer>
+      </Container>
     </main>
   );
 }

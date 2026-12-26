@@ -7,6 +7,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { checkoutContent as t } from "@/content/checkout";
 import { resolveCartItems } from "@/lib/cart";
 import { initialCartItems } from "@/lib/mock-data";
+import { Container } from "@/components/shared/Container";
 
 export const metadata: Metadata = {
   title: { absolute: t.metadata.title },
@@ -18,7 +19,7 @@ export default function CheckoutPage() {
   const lines = resolveCartItems(initialCartItems);
 
   return (
-    <div className="mx-auto max-w-7xl px-5 pb-20 pt-6 md:px-8 md:pt-8">
+    <Container className="mt-5 mb-10">
       <CheckoutBreadcrumb />
       <header className="mt-6 mb-8">
         <h1 className="text-2xl font-bold leading-snug md:text-4xl">{t.header.title}</h1>
@@ -35,6 +36,6 @@ export default function CheckoutPage() {
       ) : (
         <CheckoutView lines={lines} />
       )}
-    </div>
+    </Container>
   );
 }

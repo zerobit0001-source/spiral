@@ -17,6 +17,7 @@ import {
 } from "@/lib/product";
 import { buildShopHref } from "@/lib/shop";
 import { productHref } from "@/lib/api";
+import { Container } from "@/components/shared/Container";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -113,7 +114,7 @@ export default async function ProductPage({ params }: Props) {
           grinds: product.grinds,
         }}
       >
-        <div className="mx-auto max-w-7xl px-5 pb-16 pt-6 md:px-8 md:pt-8">
+        <Container className="px-5 pb-16 pt-6 md:px-8 md:pt-8">
           <ProductBreadcrumb product={product} />
           <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-14">
             <ProductGallery images={product.images} name={product.name} />
@@ -124,7 +125,7 @@ export default async function ProductPage({ params }: Props) {
           </div>
           <ProductTabs product={product} />
           <RelatedProducts products={related} />
-        </div>
+        </Container>
       </PurchaseProvider>
     </>
   );

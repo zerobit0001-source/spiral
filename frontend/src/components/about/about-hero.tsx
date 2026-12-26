@@ -1,7 +1,7 @@
 import { LocalizedText } from "@/components/shared/localized-text";
 import { MediaFrame } from "@/components/shared/media-frame";
 import { aboutContent } from "@/content/about";
-import { AboutContainer } from "@/components/about/about-primitives";
+import { Container } from "../shared/Container";
 
 // One quiet load-in (CSS only, no client JS). Disabled for reduced motion.
 const enter =
@@ -15,7 +15,7 @@ export function AboutHero() {
       aria-labelledby="about-hero-title"
       className="pt-14 pb-16 md:pt-24 md:pb-24"
     >
-      <AboutContainer>
+      <Container>
         <div
           className={`grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-x-10 ${enter}`}
         >
@@ -52,7 +52,7 @@ export function AboutHero() {
             priority
           />
         </div>
-      </AboutContainer>
+      </Container>
     </section>
   );
 }

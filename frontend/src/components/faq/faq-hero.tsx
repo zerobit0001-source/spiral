@@ -1,7 +1,7 @@
 import { LocalizedText } from "@/components/shared/localized-text";
 import { faqContent } from "@/content/faq";
 import { ringPattern } from "@/lib/ring-pattern";
-import { AboutContainer } from "@/components/about/about-primitives";
+import { Container } from "@/components/shared/Container";
 
 const fade = "radial-gradient(circle at 15% 0%, black 0%, transparent 60%)";
 
@@ -23,7 +23,7 @@ export function FaqHero() {
           WebkitMaskImage: fade,
         }}
       />
-      <AboutContainer className="relative">
+      <Container className="relative">
         <div className="flex max-w-2xl flex-col gap-5 animate-in fade-in-0 slide-in-from-bottom-3 duration-700 fill-mode-backwards motion-reduce:animate-none">
           <LocalizedText
             as="h1"
@@ -37,7 +37,7 @@ export function FaqHero() {
             className="text-lg leading-8 text-muted-foreground"
           />
         </div>
-      </AboutContainer>
+      </Container>
     </section>
   );
 }

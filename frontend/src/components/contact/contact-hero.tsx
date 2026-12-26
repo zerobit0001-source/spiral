@@ -1,7 +1,7 @@
 import { LocalizedText } from "@/components/shared/localized-text";
 import { MediaFrame } from "@/components/shared/media-frame";
 import { contactContent } from "@/content/contact";
-import { AboutContainer } from "@/components/about/about-primitives";
+import { Container } from "@/components/shared/Container";
 
 const enter =
   "animate-in fade-in-0 slide-in-from-bottom-3 duration-700 fill-mode-backwards motion-reduce:animate-none";
@@ -14,7 +14,7 @@ export function ContactHero() {
       aria-labelledby="contact-hero-title"
       className="pt-14 pb-16 md:pt-24 md:pb-24"
     >
-      <AboutContainer>
+      <Container>
         <div
           className={`grid items-center gap-10 lg:grid-cols-12 lg:gap-16 ${enter}`}
         >
@@ -42,7 +42,7 @@ export function ContactHero() {
             <MediaFrame image={image} ratio="aspect-[4/3]" priority />
           </div>
         </div>
-      </AboutContainer>
+      </Container>
     </section>
   );
 }

@@ -1,10 +1,8 @@
 import { LocalizedText } from "@/components/shared/localized-text";
 import { MediaFrame } from "@/components/shared/media-frame";
 import type { AboutSectionContent } from "@/content/about";
-import {
-  AboutContainer,
-  AboutSectionHeading,
-} from "@/components/about/about-primitives";
+import { AboutSectionHeading } from "@/components/about/about-primitives";
+import { Container } from "../shared/Container";
 
 interface AboutSplitSectionProps {
   id: string;
@@ -23,7 +21,7 @@ export function AboutSplitSection({
 }: AboutSplitSectionProps) {
   return (
     <section aria-labelledby={id} className="py-16 md:py-24">
-      <AboutContainer>
+      <Container>
         <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16 lg:gap-24">
           <div className="flex flex-col gap-8">
             <AboutSectionHeading
@@ -43,7 +41,7 @@ export function AboutSplitSection({
             className={imageFirst ? "md:order-first" : undefined}
           />
         </div>
-      </AboutContainer>
+      </Container>
     </section>
   );
 }

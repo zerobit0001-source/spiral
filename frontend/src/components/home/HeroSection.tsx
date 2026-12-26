@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { landingContent as c } from "@/content/landing";
 import { buttonVariants } from "@/components/ui/button";
+import { Container } from "@/components/shared/Container";
+
 
 /** The only bean asset used for the floating effect. */
 const BEAN_SRC = "/images/landing/01.png";
@@ -138,7 +140,7 @@ const MAIN_IMAGE_VARS = {
 export function HeroSection() {
   const h = c.hero;
   return (
-    <section className="mx-auto max-w-7xl overflow-x-clip px-5 pb-16 pt-8 md:px-8 md:pb-24 md:pt-12">
+    <Container className="overflow-x-clip px-5 pb-16 pt-8 md:px-8 md:pb-24 md:pt-12">
       <style>{BEAN_CSS}</style>
 
       <p
@@ -216,7 +218,7 @@ export function HeroSection() {
           </Link>
         </div>
       </div>
-    </section>
+    </Container>
   );
 }
 

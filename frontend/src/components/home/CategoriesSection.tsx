@@ -5,6 +5,7 @@ import { landingContent as c } from "@/content/landing";
 import { categoryHref } from "@/lib/api";
 import { mockCategories } from "@/lib/mock-data";
 import type { Category } from "@/types";
+import { Container } from "@/components/shared/Container";
 
 import { SectionHeading } from "./SectionHeading";
 
@@ -20,7 +21,7 @@ export async function CategoriesSection() {
       aria-labelledby="categories-title"
       className="bg-card py-16 md:py-24"
     >
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
+      <Container className="px-5 md:px-8">
         <SectionHeading
           id="categories-title"
           title={t.heading}
@@ -64,7 +65,7 @@ export async function CategoriesSection() {
             ))}
           </ul>
         )}
-      </div>
+      </Container>
     </section>
   );
 }

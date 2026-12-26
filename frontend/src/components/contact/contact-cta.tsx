@@ -3,14 +3,14 @@ import { LocalizedText } from "@/components/shared/localized-text";
 import { buttonVariants } from "@/components/ui/button";
 import { contactContent } from "@/content/contact";
 import { cn } from "@/lib/utils";
-import { AboutContainer } from "@/components/about/about-primitives";
+import { Container } from "@/components/shared/Container";
 
 export function ContactCta() {
   const { title, subtitle, label, href } = contactContent.cta;
 
   return (
     <section aria-labelledby="contact-cta-title" className="pb-20 md:pb-28">
-      <AboutContainer>
+      <Container>
         <div className="flex flex-col gap-8 border-t pt-12 md:flex-row md:items-end md:justify-between md:pt-16">
           <div className="flex max-w-xl flex-col gap-3">
             <LocalizedText
@@ -36,7 +36,7 @@ export function ContactCta() {
             <LocalizedText as="span" text={label} className="font-medium" />
           </Link>
         </div>
-      </AboutContainer>
+      </Container>
     </section>
   );
 }

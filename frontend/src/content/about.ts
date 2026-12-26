@@ -90,6 +90,6 @@ export const aboutContent = {
      * Shop / products route. Confirm this matches the storefront's real
      * products page route (the backend API exposes /products/).
      */
-    href: "/products",
+    href: "/shop",
   },
 };

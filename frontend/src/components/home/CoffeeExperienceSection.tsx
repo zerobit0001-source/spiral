@@ -2,6 +2,8 @@ import Link from "next/link";
 import { landingContent as c } from "@/content/landing";
 import { buttonVariants } from "@/components/ui/button";
 import { SectionHeading } from "./SectionHeading";
+import { Container } from "@/components/shared/Container";
+
 
 const nf = new Intl.NumberFormat("fa-IR");
 
@@ -9,7 +11,7 @@ export function CoffeeExperienceSection() {
   const t = c.coffeeExperience;
   return (
     <section aria-labelledby="experience-title" className="py-16 md:py-24">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
+      <Container className=" px-5 md:px-8">
         <SectionHeading
           id="experience-title"
           title={t.heading}
@@ -38,7 +40,7 @@ export function CoffeeExperienceSection() {
         >
           {t.cta.label}
         </Link>
-      </div>
+      </Container>
     </section>
   );
 }

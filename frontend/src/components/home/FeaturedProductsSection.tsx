@@ -5,6 +5,8 @@ import { productHref } from "@/lib/api";
 import { formatPrice } from "@/lib/format";
 import { SectionHeading } from "./SectionHeading";
 import { mockFeaturedProducts } from "@/lib/mock-data";
+import { Container } from "@/components/shared/Container";
+
 
 export async function getFeaturedProducts(limit: number) {
   return {
@@ -18,7 +20,7 @@ export async function FeaturedProductsSection() {
   const { ok, data } = await getFeaturedProducts(4);
   return (
     <section aria-labelledby="featured-title" className="py-16 md:py-24">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
+      <Container className=" px-5 md:px-8">
         <SectionHeading
           id="featured-title"
           title={t.heading}
@@ -91,7 +93,7 @@ export async function FeaturedProductsSection() {
             })}
           </ul>
         )}
-      </div>
+      </Container>
     </section>
   );
 }

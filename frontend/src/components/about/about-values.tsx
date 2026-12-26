@@ -2,7 +2,7 @@ import { Compass, Eye, Gem, Heart, type LucideIcon } from "lucide-react";
 import { LocalizedText } from "@/components/shared/localized-text";
 import { aboutContent, type AboutIconName } from "@/content/about";
 import {
-  AboutContainer,
+  Container,
   AboutSectionHeading,
 } from "@/components/about/about-primitives";
 
@@ -18,7 +18,7 @@ export function AboutValues() {
 
   return (
     <section aria-labelledby="about-values-title" className="py-16 md:py-24">
-      <AboutContainer>
+      <Container>
         <AboutSectionHeading
           id="about-values-title"
           title={title}
@@ -30,7 +30,10 @@ export function AboutValues() {
           {items.map((value) => {
             const Icon = ICONS[value.icon];
             return (
-              <li key={value.title} className="flex flex-col gap-8 bg-card p-6 md:p-8">
+              <li
+                key={value.title}
+                className="flex flex-col gap-8 bg-card p-6 md:p-8"
+              >
                 <Icon
                   aria-hidden="true"
                   className="size-6 text-foreground"
@@ -53,7 +56,7 @@ export function AboutValues() {
             );
           })}
         </ul>
-      </AboutContainer>
+      </Container>
     </section>
   );
 }

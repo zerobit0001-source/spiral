@@ -32,6 +32,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "../ui/breadcrumb";
+import { Container } from "@/components/shared/Container";
 
 const nf = new Intl.NumberFormat("fa-IR");
 const money = (n: number) => `${formatPrice(n)} ${t.summary.currency}`;
@@ -54,7 +55,7 @@ export function CartView({ initialLines }: { initialLines: CartLine[] }) {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-5 pb-20 pt-8 md:px-8 md:pt-12">
+    <Container className=" px-5 pb-20 pt-8 md:px-8 md:pt-12">
       <Breadcrumb className="mb-6">
         <BreadcrumbList>
           <BreadcrumbItem>
@@ -306,6 +307,6 @@ export function CartView({ initialLines }: { initialLines: CartLine[] }) {
           </aside>
         </div>
       )}
-    </div>
+    </Container>
   );
 }

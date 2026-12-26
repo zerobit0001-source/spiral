@@ -2,9 +2,9 @@ import { LocalizedText } from "@/components/shared/localized-text";
 import { aboutContent } from "@/content/about";
 import { ringPattern } from "@/lib/ring-pattern";
 import {
-  AboutContainer,
   AboutSectionHeading,
 } from "@/components/about/about-primitives";
+import { Container } from "../shared/Container";
 
 const fade = "radial-gradient(circle at 50% 50%, black 0%, transparent 65%)";
 
@@ -25,7 +25,7 @@ export function AboutPhilosophy() {
           WebkitMaskImage: fade,
         }}
       />
-      <AboutContainer className="relative">
+      <Container className="relative">
         <div className="mx-auto flex max-w-3xl flex-col gap-10">
           <AboutSectionHeading
             id="about-philosophy-title"
@@ -40,7 +40,7 @@ export function AboutPhilosophy() {
             className="text-xl leading-[2] text-foreground/85 md:text-2xl"
           />
         </div>
-      </AboutContainer>
+      </Container>
     </section>
   );
 }

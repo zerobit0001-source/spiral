@@ -2,10 +2,10 @@ import { Camera, MessageCircle, Send, type LucideIcon } from "lucide-react";
 import { LocalizedText } from "@/components/shared/localized-text";
 import { contactContent, type ContactSocialIcon } from "@/content/contact";
 import {
-  AboutContainer,
   AboutSectionHeading,
 } from "@/components/about/about-primitives";
 import { ContactValue } from "@/components/contact/contact-value";
+import { Container } from "../shared/Container";
 
 // lucide-react 1.x has no brand icons, so these are close stand-ins.
 const ICONS: Record<ContactSocialIcon, LucideIcon> = {
@@ -19,7 +19,7 @@ export function ContactSocial() {
 
   return (
     <section aria-labelledby="contact-social-title" className="py-16 md:py-24">
-      <AboutContainer>
+      <Container>
         <AboutSectionHeading
           id="contact-social-title"
           title={title}
@@ -34,8 +34,16 @@ export function ContactSocial() {
                 className="flex flex-col gap-5 rounded-xl bg-card p-6 ring-1 ring-foreground/10"
               >
                 <div className="flex items-center gap-3">
-                  <Icon aria-hidden="true" className="size-6 text-foreground" strokeWidth={1.5} />
-                  <LocalizedText as="h3" text={item.label} className="text-lg font-semibold" />
+                  <Icon
+                    aria-hidden="true"
+                    className="size-6 text-foreground"
+                    strokeWidth={1.5}
+                  />
+                  <LocalizedText
+                    as="h3"
+                    text={item.label}
+                    className="text-lg font-semibold"
+                  />
                 </div>
                 <ContactValue
                   value={item.value}
@@ -46,7 +54,7 @@ export function ContactSocial() {
             );
           })}
         </ul>
-      </AboutContainer>
+      </Container>
     </section>
   );
 }

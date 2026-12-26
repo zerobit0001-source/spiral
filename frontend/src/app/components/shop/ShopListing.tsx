@@ -8,6 +8,7 @@ import { ProductCard } from "./ProductCard";
 import { ShopBreadcrumb } from "./ShopBreadcrumb";
 import { ShopPagination } from "./ShopPagination";
 import { ShopToolbar } from "./ShopToolbar";
+import { Container } from "@/components/shared/Container";
 
 const nf = new Intl.NumberFormat("fa-IR");
 
@@ -38,7 +39,7 @@ export function ShopListing({ categorySlug, rawParams }: { categorySlug?: string
             : { ...t.empty.noProducts };
 
   return (
-    <div className="mx-auto max-w-7xl px-5 pb-20 pt-8 md:px-8 md:pt-12">
+    <Container className="px-5 pb-20 pt-8 md:px-8 md:pt-12">
       {/* ۱ و ۲: عنوان و انتخاب دسته */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -93,6 +94,6 @@ export function ShopListing({ categorySlug, rawParams }: { categorySlug?: string
           </div>
         </section>
       )}
-    </div>
+    </Container>
   );
 }

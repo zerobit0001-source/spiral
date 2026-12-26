@@ -106,7 +106,8 @@ export const contactContent = {
         label: "آدرس ایمیل",
         placeholder: "ایمیل خود را وارد کنید",
         requiredError: "لطفاً آدرس ایمیل خود را وارد کنید.",
-        invalidError: "این آدرس ایمیل معتبر به نظر نمی‌رسد. لطفاً دوباره بررسی کنید.",
+        invalidError:
+          "این آدرس ایمیل معتبر به نظر نمی‌رسد. لطفاً دوباره بررسی کنید.",
       },
       subject: {
         label: "موضوع",
@@ -163,6 +164,6 @@ export const contactContent = {
       "مجموعه‌ی ما را ببینید و چیزی ویژه برای فنجان بعدی‌تان پیدا کنید.",
     label: "مشاهده‌ی قهوه‌های ما",
     /** Shop / products route — confirm it matches the storefront's real route. */
-    href: "/products",
+    href: "/shop",
   },
 };
