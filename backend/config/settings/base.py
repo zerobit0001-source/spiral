@@ -35,6 +35,9 @@ LOCAL_APPS = [
     "apps.core",
     "apps.accounts",
     "apps.catalog",
+    "apps.shop_settings",
+    "apps.shipping",
+    "apps.orders",
 ]
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
@@ -197,3 +200,9 @@ SMSIR_OTP_PARAMETER_NAME = env("SMSIR_OTP_PARAMETER_NAME", default="CODE")
 # Prices of non-1000g weights are rounded half-up to a multiple of this unit (toman).
 # Use 1 to disable rounding.
 PRICE_ROUNDING_UNIT = env.int("PRICE_ROUNDING_UNIT", default=1000)
+
+
+
+# ------------------------------------------------------------------ Orders
+# Unpaid orders older than this are cancelled by `manage.py expire_unpaid_orders`.
+ORDER_PAYMENT_TIMEOUT_MINUTES = env.int("ORDER_PAYMENT_TIMEOUT_MINUTES", default=30)
