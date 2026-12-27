@@ -38,6 +38,7 @@ LOCAL_APPS = [
     "apps.shop_settings",
     "apps.shipping",
     "apps.orders",
+    "apps.payments",
 ]
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
@@ -132,6 +133,7 @@ REST_FRAMEWORK = {
         "login": "30/hour",
         "login_phone": "10/hour",
         "password_reset": "20/hour",
+        "payment_start": "30/hour",
     },
 }
 
@@ -206,3 +208,16 @@ PRICE_ROUNDING_UNIT = env.int("PRICE_ROUNDING_UNIT", default=1000)
 # ------------------------------------------------------------------ Orders
 # Unpaid orders older than this are cancelled by `manage.py expire_unpaid_orders`.
 ORDER_PAYMENT_TIMEOUT_MINUTES = env.int("ORDER_PAYMENT_TIMEOUT_MINUTES", default=30)
+
+
+
+# ---------------------------------------------------------------- Payments
+# Public URL of the backend callback endpoint that Zarinpal redirects the buyer to.
+ZARINPAL_CALLBACK_URL = env(
+    "ZARINPAL_CALLBACK_URL",
+    default="http://localhost:8000/api/v1/payments/zarinpal/callback/",
+)
+# Frontend page the buyer lands on after the callback (?order=...&status=...&ref_id=...).
+PAYMENT_RESULT_URL = env("PAYMENT_RESULT_URL", default=f"{FRONTEND_BASE_URL}/payment/result")
+# A started payment is considered "in progress at the gateway" for this long.
+PAYMENT_GATEWAY_TIMEOUT_MINUTES = env.int("PAYMENT_GATEWAY_TIMEOUT_MINUTES", default=25)

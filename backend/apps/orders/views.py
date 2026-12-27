@@ -1,3 +1,7 @@
+from datetime import timedelta
+from django.apps import apps
+from django.conf import settings
+from django.utils import timezone
 from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.decorators import action
@@ -138,6 +142,16 @@ class OrderViewSet(ReadOnlyModelViewSet):
     @action(detail=True, methods=["post"], url_path="cancel")
     def cancel(self, request, number=None):
         order = self.get_object()
+
+        Payment = apps.get_model("payments", "Payment")
+        window = timedelta(minutes=settings.PAYMENT_GATEWAY_TIMEOUT_MINUTES)
+        if Payment.objects.filter(
+            order=order, status="pending", created_at__gte=timezone.now() - window
+        ).exists():
+            raise ValidationError(
+                "پرداخت این سفارش در حال انجام است. چند دقیقه بعد دوباره تلاش کنید."
+            )
+
         if not cancel_pending_order(order.pk):
             raise ValidationError("فقط سفارش‌های در انتظار پرداخت قابل لغو هستند.")
         order.refresh_from_db()
