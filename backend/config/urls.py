@@ -8,6 +8,10 @@ from drf_spectacular.views import (
     SpectacularSwaggerView,
 )
 
+admin.site.site_header = "Spiral Coffee Admin"
+admin.site.site_title = "Spiral Coffee"
+admin.site.index_title = "Store management"
+
 api_v1_patterns = [
     path("", include("apps.core.urls")),
     path("", include("apps.accounts.urls")),

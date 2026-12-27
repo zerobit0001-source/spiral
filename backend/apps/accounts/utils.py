@@ -1,5 +1,6 @@
+import ipaddress
+from rest_framework.throttling import BaseThrottle
 import re
-
 from django.core.exceptions import ValidationError
 
 _DIGIT_TABLE = {}
@@ -29,5 +30,12 @@ def normalize_phone(value) -> str:
     return v
 
 
+# def get_client_ip(request):
+#     return request.META.get("REMOTE_ADDR")
+
 def get_client_ip(request):
-    return request.META.get("REMOTE_ADDR")
+    ident = BaseThrottle().get_ident(request)
+    try:
+        return str(ipaddress.ip_address(ident))
+    except ValueError:
+        return None
