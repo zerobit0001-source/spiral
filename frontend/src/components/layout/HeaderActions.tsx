@@ -21,7 +21,7 @@ export function HeaderActions({ actions }: Props) {
   const authenticated = Boolean(user) && !isError;
 
   return (
-    <div className="flex items-center justify-self-end gap-1">
+    <div className="items-center justify-self-end gap-1 hidden md:flex">
       {!isLoading && !isFetching && authenticated ? (
         <>
           <Link
