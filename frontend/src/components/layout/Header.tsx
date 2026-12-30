@@ -1,9 +1,6 @@
 import Link from "next/link";
-import { Search, ShoppingBag, User } from "lucide-react";
 import { landingContent as c } from "@/content/landing";
 import { MobileNav } from "./MobileNav";
-import { ThemeToggle } from "../common/theme-toggle";
-import { Button } from "../ui/button";
 import { Container } from "@/components/shared/Container";
 import { HeaderActions } from "./HeaderActions";
 
@@ -37,7 +34,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center justify-self-end">
-          <Link
+          {/* <Link
             className="hidden md:block"
             href={actions.search.href}
             aria-label={c.a11y.search}
@@ -63,7 +60,7 @@ export function Header() {
             <Button variant={"secondary"}>
               <ShoppingBag className="size-4" />
             </Button>
-          </Link>
+          </Link> */}
           {/* <ThemeToggle className="hidden md:block" /> */}
           <Link
             href="/"
