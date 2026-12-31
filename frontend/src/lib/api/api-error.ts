@@ -1,31 +1,27 @@
+export type ApiErrorDetails =
+  | Record<string, string[] | string>
+  | string[]
+  | null;
 export interface ApiErrorBody {
-  error?: {
-    code?: string;
-    message?: string;
-    details?: Record<string, string[]> | string[] | null;
-  };
+  error?: { code?: string; message?: string; details?: ApiErrorDetails };
 }
-
 export class ApiError extends Error {
-  status: number;
-  code: string;
-  details: ApiErrorBody["error"] extends infer T
-    ? T extends { details?: infer D }
-      ? D
-      : never
-    : never;
-
+  readonly status: number;
+  readonly code: string;
+  readonly details: ApiErrorDetails;
+  readonly retryAfter: string | null;
   constructor(
     status: number,
     message: string,
     code: string,
-    details: ApiError["details"] = null,
+    details: ApiErrorDetails = null,
+    retryAfter: string | null = null,
   ) {
     super(message);
-
     this.name = "ApiError";
     this.status = status;
     this.code = code;
     this.details = details;
+    this.retryAfter = retryAfter;
   }
 }

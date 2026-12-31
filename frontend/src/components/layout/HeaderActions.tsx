@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Search, ShoppingBag, User } from "lucide-react";
 
 import { landingContent as c } from "@/content/landing";
+import { useGetMeQuery } from "@/api/account/account.api";
 import { ThemeToggle } from "../common/theme-toggle";
 import { buttonVariants } from "../ui/button";
 
@@ -14,38 +14,15 @@ type Props = {
 };
 
 export function HeaderActions({ actions }: Props) {
-  const [authenticated, setAuthenticated] = useState<boolean | null>(null);
   const pathname = usePathname();
 
-  useEffect(() => {
-    const controller = new AbortController();
+  const { data: user, isLoading, isFetching, isError } = useGetMeQuery();
 
-    async function checkSession() {
-      try {
-        const response = await fetch("/api/auth/session", {
-          cache: "no-store",
-          signal: controller.signal,
-        });
-
-        if (!response.ok) throw new Error("Session check failed");
-
-        const data: { authenticated: boolean } = await response.json();
-        setAuthenticated(data.authenticated);
-      } catch {
-        if (!controller.signal.aborted) {
-          setAuthenticated(false);
-        }
-      }
-    }
-
-    checkSession();
-
-    return () => controller.abort();
-  }, [pathname]);
+  const authenticated = Boolean(user) && !isError;
 
   return (
-    <div className="flex items-center justify-self-end gap-1">
-      {authenticated === true ? (
+    <div className="items-center justify-self-end gap-1 hidden md:flex">
+      {!isLoading && !isFetching && authenticated ? (
         <>
           <Link
             href={actions.search.href}
@@ -83,7 +60,7 @@ export function HeaderActions({ actions }: Props) {
             <ShoppingBag className="size-4" />
           </Link>
         </>
-      ) : authenticated === false ? (
+      ) : !isLoading && !isFetching && !authenticated ? (
         <Link
           href="/login"
           className={buttonVariants({
