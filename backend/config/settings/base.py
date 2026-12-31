@@ -30,6 +30,7 @@ THIRD_PARTY_APPS = [
     "drf_spectacular",
     "drf_spectacular_sidecar",
     "corsheaders",
+    "tinymce",
 ]
 LOCAL_APPS = [
     "apps.core",
@@ -39,6 +40,7 @@ LOCAL_APPS = [
     "apps.shipping",
     "apps.orders",
     "apps.payments",
+    "apps.blog",
 ]
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
@@ -221,3 +223,26 @@ ZARINPAL_CALLBACK_URL = env(
 PAYMENT_RESULT_URL = env("PAYMENT_RESULT_URL", default=f"{FRONTEND_BASE_URL}/payment/result")
 # A started payment is considered "in progress at the gateway" for this long.
 PAYMENT_GATEWAY_TIMEOUT_MINUTES = env.int("PAYMENT_GATEWAY_TIMEOUT_MINUTES", default=25)
+
+
+
+# ---------------------------------------------------------------- Blog editor
+# TinyMCE ships inside django-tinymce (no CDN needed). "gpl" is the license key
+# for self-hosting under the GPL; check TinyMCE's license terms for your use.
+TINYMCE_DEFAULT_CONFIG = {
+    "license_key": "gpl",
+    "height": 500,
+    "width": "100%",
+    "menubar": False,
+    "directionality": "rtl",
+    "plugins": "lists,link,image,table,code,wordcount",
+    "toolbar": (
+        "undo redo | blocks | bold italic underline | bullist numlist | "
+        "blockquote link image table | removeformat code"
+    ),
+    "block_formats": "Paragraph=p; Heading 2=h2; Heading 3=h3; Heading 4=h4; Preformatted=pre",
+    "paste_data_images": False,
+    "relative_urls": False,
+    "remove_script_host": False,
+    "browser_spellcheck": True,
+}
