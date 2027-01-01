@@ -8,4 +8,8 @@ export const API_TAGS = [
   "Shipping",
   "Order",
   "Payment",
+  "BlogPost",
+  "BlogCategory",
+  "BlogTag",
+  "BlogAuthor",
 ] as const;

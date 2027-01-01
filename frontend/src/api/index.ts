@@ -7,3 +7,4 @@ export * from "./shipping/shipping.api";
 export * from "./orders/orders.api";
 export * from "./payments/payments.api";
 export * from "./health/health.api";
+export * from "./blog/blog.api";
